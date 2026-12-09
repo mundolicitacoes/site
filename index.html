@@ -242,6 +242,8 @@ p{margin:0}a{color:inherit}.in{max-width:1240px;margin:0 auto}.band{padding:clam
 .dg form{display:flex;gap:10px;flex-wrap:wrap}.dg input{flex:1 1 220px;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font:20px Figtree,sans-serif;letter-spacing:.5px}
 .dg input:focus{border-color:var(--blue);outline:0}.dg button{border:0;cursor:pointer;font:inherit;min-height:56px}
 .kit{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;background:var(--alt);border-radius:22px;padding:clamp(20px,3vw,32px)}@media(max-width:860px){.kit{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;gap:10px;width:100%;flex-wrap:wrap}.opt input{min-height:48px!important;font-size:16px!important;flex:1 1 160px}.lg{font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:flex-start;width:100%}.lg input{width:20px;height:20px;flex:none;margin-top:2px}.lg a{color:var(--blue)}
+.ecard{border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.ecard h3{font-size:18px;margin-bottom:8px}.ecard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}.ecard dt{color:var(--mut)}.ecard dd{margin:0}.ecard ul{margin:0;padding-left:18px;font-size:15px}@media(max-width:760px){.ecard{grid-template-columns:minmax(0,1fr)}}
 .dg .msg{width:100%;font-size:14px;color:var(--mut);min-height:20px}
 .res{margin-top:28px;display:none}.res.on{display:block}
 .emp{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;background:var(--blue);color:#fff;border-radius:18px;padding:18px 22px}.emp b{font-size:22px}
@@ -264,7 +266,9 @@ table.ce{width:100%;border-collapse:collapse;font-size:15px}.ce th{text-align:le
       <label for="cnpj" style="position:absolute;left:-9999px">CNPJ</label>
       <input id="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18">
       <button class="btn b1" type="submit">Fazer diagnóstico</button>
-      <div class="msg" id="dgm" role="status">Consulta gratuita. Não guardamos o CNPJ digitado.</div>
+      <div class="opt"><input id="dnm" placeholder="Seu nome (opcional)" autocomplete="name"><input id="dwh" placeholder="WhatsApp (opcional)" inputmode="tel" autocomplete="tel"></div>
+      <label class="lg"><input type="checkbox" id="dok" checked> Autorizo a Mundo Licitações a registrar este CNPJ e meus contatos para enviar o diagnóstico e ofertas de serviços, conforme a <a href="privacidade.html">Política de Privacidade</a>.</label>
+      <div class="msg" id="dgm" role="status">Consulta gratuita aos dados públicos da Receita Federal.</div>
     </form>
   </div>
   <div class="res" id="res" aria-live="polite"></div>
@@ -298,7 +302,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px
   </form>
 </div></section>
 
-<footer><div class="in"><span>© 2026 Mundo Licitações Comércio e Serviços · CNPJ 45.857.250/0001-80</span><span>Assessoria em licitações públicas · Lei 14.133/2021</span></div></footer>
+<footer><div class="in"><span><a href="privacidade.html">Política de Privacidade</a> · © 2026 Mundo Licitações Comércio e Serviços · CNPJ 45.857.250/0001-80</span><span>Assessoria em licitações públicas · Lei 14.133/2021</span></div></footer>
 
 <script>
 {
@@ -322,17 +326,23 @@ const CERT=[
  ['Regularidade fiscal federal',[['CND Federal – tributos e dívida ativa da União','Receita Federal / PGFN','180 dias','https://servicos.receitafederal.gov.br/servico/certidoes/#/home/cnpj'],['CRF – Regularidade do FGTS','Caixa','30 dias','https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf'],['CNDT – Débitos trabalhistas','Tribunal Superior do Trabalho','180 dias','https://cndt-certidao.tst.jus.br/inicio.faces']]],
  ['Regularidade estadual e municipal',[['Certidão de débitos tributários estaduais – SP (Sefaz)','Secretaria da Fazenda e Planejamento de SP','6 meses','https://www4.fazenda.sp.gov.br/SIDEB/CertidaoNegativaDebitos'],['Validar autenticidade de certidão estadual – SP','Sefaz-SP','consulta na data','https://www10.fazenda.sp.gov.br/CertidaoNegativaDeb/Pages/ValidacaoCertidaoNegativa.aspx'],['Certidão de dívida ativa estadual – SP','Procuradoria Geral do Estado (PGE-SP)','6 meses','https://www.dividaativa.pge.sp.gov.br/sc/pages/crda/emitirCrda.jsf'],['Certidão de tributos mobiliários (ISS)','Prefeitura da sede da empresa','varia por município','']]],
  ['Qualificação econômica e jurídica',[['Certidão de falência e recuperação judicial','Tribunal de Justiça do estado da sede','em geral 30 a 90 dias','https://esaj.tjsp.jus.br/sco/abrirCadastro.do'],['Balanço patrimonial e índices (LG, SG, LC)','Contador / Junta Comercial','até o fim de abril do ano seguinte',''],['Certidão simplificada da Junta Comercial','Junta Comercial do estado','em geral 30 dias','https://www.jucesponline.sp.gov.br/']]],
- ['Cadastros e impedimentos',[['Cartão CNPJ (situação cadastral)','Receita Federal','consulta na data','https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp'],['SICAF – cadastro de fornecedores federais','Governo Federal (Compras.gov.br)','conforme documentos','https://www.gov.br/compras/pt-br/sistemas/conheca-o-compras/sicaf-digital'],['Consulta consolidada de sanções (CEIS, CNEP, CNJ, TCU)','TCU','consulta na data','https://certidoes-apf.apps.tcu.gov.br/']]]];
+ ['Cadastros e impedimentos',[['Cartão CNPJ (comprovante de inscrição)','Receita Federal','consulta na data','https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/'],['SICAF – cadastro de fornecedores federais','Governo Federal (Compras.gov.br)','conforme documentos','https://www.gov.br/compras/pt-br/sistemas/conheca-o-compras/sicaf-digital'],['Consulta consolidada de sanções (CEIS, CNEP, CNJ, TCU)','TCU','consulta na data','https://certidoes-apf.apps.tcu.gov.br/']]]];
 const dig=s=>s.replace(/\D/g,'');
 const okCNPJ=c=>{if(c.length!==14||/^(\d)\1+$/.test(c))return false;const calc=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=+c[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return calc(12)===+c[12]&&calc(13)===+c[13]};
 const mask=c=>c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2}).*/,'$1.$2.$3/$4-$5');
 const cn=document.getElementById('cnpj');
 cn.addEventListener('input',()=>{let d=dig(cn.value).slice(0,14);cn.value=d.length===14?mask(d):d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')});
-document.getElementById('dgf').addEventListener('submit',e=>{e.preventDefault();const c=dig(cn.value);const m=document.getElementById('dgm');const r=document.getElementById('res');
+document.getElementById('dgf').addEventListener('submit',async e=>{e.preventDefault();const c=dig(cn.value);const m=document.getElementById('dgm');const r=document.getElementById('res');
  if(!okCNPJ(c)){m.textContent='CNPJ inválido. Confira os 14 dígitos.';m.style.color='var(--red)';r.classList.remove('on');return}
- m.style.color='';m.textContent='Diagnóstico gerado para '+mask(c)+'.';
+ m.style.color='';m.textContent='Consultando a Receita Federal…';
+ const q=new URLSearchParams({c,nome:document.getElementById('dnm').value,whats:document.getElementById('dwh').value,ok:document.getElementById('dok').checked?'1':'0'});
+ let E=null;try{const rr=await fetch('/api/cnpj?'+q);if(rr.ok){const j=await rr.json();if(j.ok)E=j.empresa}}catch(x){}
+ const T=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const fdt=v=>v?new Date(v+'T12:00').toLocaleDateString('pt-BR'):'—';
+ const card=E?`<div class="ecard"><div><h3>${T(E.razao)}</h3><dl><dt>Nome fantasia</dt><dd>${T(E.fantasia||'—')}</dd><dt>Situação</dt><dd><span class="pill ${E.situacao==='ATIVA'?'p-g':'p-a'}">${T(E.situacao)}</span></dd><dt>Abertura</dt><dd>${fdt(E.abertura)}</dd><dt>Porte</dt><dd>${T(E.porte||'—')}${E.simples?' · Simples':''}${E.mei?' · MEI':''}</dd><dt>Natureza</dt><dd>${T(E.natureza||'—')}</dd><dt>Capital social</dt><dd>${E.capital!=null?Number(E.capital).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'—'}</dd><dt>Local</dt><dd>${T(E.municipio)}/${T(E.uf)} · ${E.matriz?'Matriz':'Filial'}</dd></dl></div><div><h3>Atividade principal</h3><p style="font-size:15px">${E.cnae?T(E.cnae.cod+' – '+E.cnae.desc):'—'}</p>${E.secundarios&&E.secundarios.length?`<h3 style="margin-top:12px">Atividades secundárias</h3><ul>${E.secundarios.slice(0,8).map(x=>`<li>${T(x.cod+' – '+x.desc)}</li>`).join('')}</ul>`:''}${E.socios&&E.socios.length?`<h3 style="margin-top:12px">Quadro de sócios</h3><ul>${E.socios.map(x=>`<li>${T(x.nome)} – ${T(x.qual)}</li>`).join('')}</ul>`:''}</div></div>`:`<p class="sample" style="margin-top:12px">Não foi possível carregar os dados cadastrais agora. Consulte o <a href="https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/">comprovante de inscrição na Receita</a>.</p>`;
+ m.textContent='Diagnóstico gerado para '+mask(c)+'.';
  const total=CERT.reduce((a,g)=>a+g[1].length,0);
- r.innerHTML=`<div class="emp"><b>${mask(c)}</b><span>Matriz ${c.slice(8,12)==='0001'?'✓':'– este CNPJ é de filial; muitos editais pedem certidões da matriz'}</span></div>
+ r.innerHTML=`<div class="emp"><b>${mask(c)}</b><span>${c.slice(8,12)==='0001'?'Matriz':'Filial – muitos editais pedem certidões da matriz'}</span></div>${card}
  <div class="score"><div><b>${total}</b><span>documentos de habilitação mapeados</span></div><div><b>3</b><span>com validade curta (30 dias) a vigiar</span></div><div><b>4</b><span>esferas: federal, estadual, municipal e judicial</span></div><div><b>24 h</b><span>para o diagnóstico completo da equipe</span></div></div>
  <table class="ce stack"><thead><tr><th>Documento</th><th>Onde emitir</th><th>Validade usual</th><th>Situação</th><th></th></tr></thead><tbody>
  ${CERT.map(g=>`<tr><td class="grp" colspan="5">${g[0]}</td></tr>`+g[1].map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td><span class="pill ${/30/.test(x[2])?'p-a':'p-b'}">${/30/.test(x[2])?'Vence rápido':'Conferir'}</span></td><td>${x[3]?`<a href="${x[3]}">Emitir ↗</a>`:''}</td></tr>`).join('')).join('')}
