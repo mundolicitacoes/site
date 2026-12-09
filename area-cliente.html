@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Área do cliente</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: painel de controle sóbrio, de extrato bancário: números grandes, nada de enfeite.
+   IDEA: a mesma linha de metrô do site, agora mostrando onde está cada participação e quanto cada contrato rende.
+   PICTURE: faixa de recebíveis (curto, médio, longo prazo) em barras grandes no topo do painel.
+   COLOUR: branco, azul #0a5cff, âmbar #ffb400 (atenção), verde #00a05a (recebido), vermelho #e6261f (atraso).
+   TYPE: Figtree 800 + Figtree. LAYOUT: barra lateral no computador, abas embaixo no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--alt:light-dark(#f2f5fa,#151a22);--ink:light-dark(#0f1218,#eef1f6);--mut:light-dark(#555e6c,#9aa3b2);--line:light-dark(#e2e6ee,#262c38);--blue:#0a5cff;--amb:#ffb400;--grn:#00a05a;--red:#e6261f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800;text-wrap:balance}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}.money{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#login .l{background:var(--blue);color:#fff;padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+#login .l h1{font-size:clamp(34px,5vw,52px)}#login .l p{color:#dbe6ff;font-size:19px;max-width:44ch;margin:14px 0 0}
+#login .r{display:grid;place-items:center;padding:32px 20px}#login form{width:100%;max-width:400px;display:flex;flex-direction:column;gap:12px}
+#login label{font-weight:600;font-size:15px}#login input,#login select{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--alt);padding:0 14px;font-size:17px}
+.b1{min-height:54px;border-radius:999px;border:0;background:var(--amb);color:#0f1218;font-weight:800;padding:0 22px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#err{color:var(--red);font-size:15px;min-height:22px}.note{font-size:13px;color:var(--mut)}
+@media(max-width:800px){#login{grid-template-columns:minmax(0,1fr)}#login .l{gap:16px}}
+</style>
+<section id="login">
+  <div class="l">
+    <a href="index.html" style="color:#fff;text-decoration:none;font-weight:800;font-size:20px">← Mundo Licitações</a>
+    <div><h1>Área do cliente</h1><p>Participações, contratos, comissões, mensalidades e certidões da sua empresa num só painel.</p></div>
+    <svg viewBox="0 0 400 90" aria-hidden="true" style="width:100%;max-width:420px"><path d="M10 70 H120 L160 30 H390" fill="none" stroke="#ffb400" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff" stroke="#0f1218" stroke-width="4"><circle cx="10" cy="70" r="10"/><circle cx="120" cy="70" r="10"/><circle cx="160" cy="30" r="10"/><circle cx="270" cy="30" r="10"/></g><circle cx="390" cy="30" r="15" fill="#00a05a" stroke="#fff" stroke-width="4"/></svg>
+  </div>
+  <div class="r">
+    <form id="lf">
+      <h2 style="font-size:28px;margin-bottom:6px">Entrar</h2>
+      <label for="cli">Empresa</label><select id="cli"></select>
+      <label for="cod">Código de acesso</label><input id="cod" inputmode="numeric" autocomplete="off" placeholder="6 dígitos">
+      <div id="err" role="alert"></div>
+      <button class="b1" type="submit">Acessar painel</button>
+      <p class="note">Demonstração: use o código 202601. Clientes da Mundo recebem acesso individual com os dados da própria empresa.</p>
+    </form>
+  </div>
+</section>
+
+<div id="app" hidden>
+<style>
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:var(--ink);color:var(--bg);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+aside .co{font-weight:800;font-size:19px;padding:0 10px 16px;border-bottom:1px solid color-mix(in srgb,var(--bg) 20%,transparent);margin-bottom:10px}
+aside .co small{display:block;font-weight:400;font-size:13px;opacity:.7}
+.tb{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;border:0;background:none;color:inherit;font-weight:600;font-size:16px;text-align:left;width:100%}
+.tb svg{width:22px;height:22px;flex:none}.tb[aria-current=true]{background:var(--blue);color:#fff}.tb:hover{background:color-mix(in srgb,var(--bg) 12%,transparent)}
+.tb .bd{margin-left:auto;background:var(--amb);color:#0f1218;border-radius:9px;font-size:12px;min-width:20px;text-align:center;padding:1px 6px}
+aside .out{margin-top:auto;opacity:.8}
+main{padding:clamp(18px,3vw,36px);max-width:1240px;width:100%}
+.hd{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:22px}.hd h1{font-size:clamp(28px,3.6vw,40px)}.hd p{color:var(--mut);margin:4px 0 0}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}aside{position:fixed;inset:auto 0 0 0;height:auto;z-index:9;flex-direction:row;padding:6px;gap:2px;overflow-x:auto}aside .co,aside .out{display:none}.tb{flex-direction:column;gap:2px;min-height:58px;min-width:76px;font-size:12px;justify-content:center;padding:4px}.tb .bd{position:absolute;margin:0 0 30px 34px}.tb{position:relative}main{padding-bottom:96px}}
+</style>
+<div class="shell">
+  <aside aria-label="Menu"><div class="co" id="co"></div><nav id="nav" style="display:contents"></nav><button class="tb out" id="out">Sair</button></aside>
+  <main id="main"></main>
+</div>
+
+<style>
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.k{background:var(--alt);border-radius:18px;padding:18px}.k b{display:block;font-size:clamp(24px,2.8vw,32px);font-weight:800;line-height:1.1}.k span{font-size:14px;color:var(--mut)}.k.hi{background:var(--blue);color:#fff}.k.hi span{color:#dbe6ff}
+.panel{border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,24px);margin-bottom:20px}
+.panel h2{font-size:21px;margin-bottom:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}.panel h2 small{font-size:14px;color:var(--mut);font-weight:400}
+.hz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hz div{border-radius:16px;padding:16px;background:var(--alt)}.hz b{display:block;font-size:26px;font-weight:800}.hz span{font-size:14px;color:var(--mut)}
+.hz .meter{height:10px;border-radius:5px;background:var(--line);margin-top:10px;overflow:hidden}.hz .meter i{display:block;height:100%}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;position:relative}
+.pipe div{text-align:center;padding:12px 4px;border-radius:14px;background:var(--alt)}.pipe b{display:block;font-size:26px;font-weight:800}.pipe span{font-size:13px;color:var(--mut);line-height:1.2;display:block}
+.pipe div:last-child{background:color-mix(in srgb,var(--grn) 16%,transparent)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.g{background:color-mix(in srgb,var(--grn) 18%,transparent);color:light-dark(#00703f,#4fd08f)}.a{background:color-mix(in srgb,var(--amb) 25%,transparent);color:light-dark(#8a5a00,#ffcc4d)}.r{background:color-mix(in srgb,var(--red) 18%,transparent);color:light-dark(#b3170f,#ff7a74)}.bl{background:color-mix(in srgb,var(--blue) 15%,transparent);color:light-dark(#0a47c4,#7fa8ff)}
+.sample{font-size:13px;color:var(--mut);margin:-6px 0 12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.flt button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 14px;font-size:15px;font-weight:600}.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dec{display:flex;gap:8px;margin-top:8px}.dec button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-weight:600}.dec .y{background:var(--grn);color:#fff;border-color:var(--grn)}
+@media(max-width:900px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.hz,.two{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+</div>
+
+<script>
+{
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* Versão pública: todos os dados são fictícios de demonstração. */
+const C={
+ demo:{n:'Empresa Demonstração Ltda',cnpj:'00.000.000/0001-00',mens:2500,mensAb:0,pago:10000,rec:186400,r12:74200,pend:'Exemplo: cobrar comissão da medição de outubro do contrato da Prefeitura B.',
+  ct:[['Prefeitura A – vigilância',1450000,2,'2025-10-01','2030-10-01','Vigente'],['Universidade B – limpeza',880000,2,'2025-12-15','2027-12-15','Vigente'],['Câmara C – portaria',330000,2,'2026-06-01','2027-06-01','Vigente'],['Secretaria D – reforma predial',2100000,2,'2026-08-10','2027-08-10','Comissão pendente'],['Instituto E – manutenção',2700000,2,'2026-12-01','2031-12-01','A iniciar']]}
+};
+const ETAPAS=['Triagem','Análise','Proposta','Disputa','Habilitação','Contrato'];
+const sample=c=>({
+ part:[['Prefeitura de Jundiaí','PE 90041/2026',1850000,3,'2026-12-12'],['UNESP Botucatu','PE 90012/2026',940000,4,'2026-12-10'],['Câmara de Sorocaba','PE 18/2026',410000,2,'2026-12-18'],['DER Campinas','PE 90077/2026',720000,5,'2026-12-15'],['Fundação Florestal','PE 90031/2026',560000,1,'2026-12-22'],['Prefeitura de Itu','PE 105/2026',1260000,1,'2026-12-20'],['SAAE Atibaia','PE 33/2026',380000,4,'2026-12-11'],['IFSP Salto','PE 98010/2026',290000,6,'2026-11-28']],
+ res:[['Vencidas',3],['Perdidas – preço',4],['Perdidas – habilitação',1],['Desertas/fracassadas',1]],
+ cert:[['CND Federal',180,'2027-03-02'],['CRF – FGTS',30,'2026-12-14'],['CNDT',180,'2027-05-20'],['Débitos estaduais',180,'2027-02-11'],['Tributos municipais',90,'2026-12-01'],['Falência e recuperação',90,'2027-01-10'],['Balanço 2025',0,'2027-04-30'],['SICAF',0,'2027-03-02']]
+});
+const today=new Date();today.setHours(0,0,0,0);
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-');return new Date(+y,m-1,+d)};
+const days=d=>Math.round((d-today)/864e5);
+const fd=d=>d?d.toLocaleDateString('pt-BR'):'—';
+let S={k:null,tab:'painel',flt:'todos',dec:{}};
+
+$('cli').innerHTML=Object.entries(C).map(([k,c])=>`<option value="${k}">${esc(c.n)}</option>`).join('');
+$('lf').addEventListener('submit',e=>{e.preventDefault();const ks=Object.keys(C),k=$('cli').value,code='2026'+String(ks.indexOf(k)+1).padStart(2,'0');if($('cod').value.trim()!==code){$('err').textContent='Código incorreto. Peça o seu à assessoria.';return}enter(k)});
+$('out').addEventListener('click',()=>{st.set('ac_k',null);$('app').hidden=true;$('login').hidden=false;$('cod').value=''});
+
+function calc(c){
+ // Recebíveis: distribui a comissão a receber conforme o prazo de cada contrato (sem data = 12 meses).
+ let cur=0,med=0,lon=0;const rows=c.ct.map(x=>{const com=x[1]*x[2]/100;const ini=pd(x[3]),fim=pd(x[4]);
+  const meses=ini&&fim?Math.max(1,Math.round((fim-ini)/2629746000)):12;const ms=com/meses;
+  const start=ini&&ini>today?days(ini)/30.44:0;const rest=fim?Math.max(0,days(fim)/30.44):12;
+  const m=t=>Math.max(0,Math.min(t,rest)-start)*ms;cur+=m(1);med+=m(6)-m(1);lon+=m(600)-m(6);return{x,com,ms,ini,fim}});
+ const f=c.rec/Math.max(1,cur+med+lon);return{rows,cur:cur*f,med:med*f,lon:lon*f};
+}
+function enter(k){S.k=k;S.d=sample(C[k]);S.dec=st.get('ac_dec_'+k)||{};st.set('ac_k',k);$('login').hidden=true;$('app').hidden=false;
+ $('co').innerHTML=`${esc(C[k].n)}<small>${esc(C[k].cnpj||'CNPJ não cadastrado')}</small>`;go(location.hash.slice(1)||'painel')}
+const TABS=[['painel','Painel','M3 12h4l3-8 4 16 3-8h4'],['participacoes','Participações','M4 6h16M4 12h16M4 18h10'],['contratos','Contratos','M6 3h9l4 4v14H6zM14 3v5h5'],['comissoes','Comissões','M12 3v18M17 7c-1-2-3-2-5-2s-5 1-5 3 2 3 5 4 5 2 5 4-3 3-5 3-4 0-5-2'],['certidoes','Certidões','M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z']];
+function go(t){if(!TABS.some(x=>x[0]===t))t='painel';S.tab=t;if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
+ const pend=S.d.part.filter((p,i)=>p[3]===1&&!S.dec[i]).length;
+ $('nav').innerHTML=TABS.map(([k,l,p])=>`<button class="tb" data-tab="${k}" aria-current="${k===t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>${l}${k==='participacoes'&&pend?`<span class="bd">${pend}</span>`:''}</button>`).join('');
+ $('main').innerHTML='<p class="pill a" style="margin-bottom:14px">Demonstração com dados fictícios</p>'+V[t]();label();window.scrollTo(0,0)}
+function label(){document.querySelectorAll('table.stack').forEach(tb=>{const h=[...tb.rows[0].cells].map(c=>c.textContent);[...tb.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))})}
+const hz=(r,c)=>{const tot=r.cur+r.med+r.lon||1;return `<div class="hz">${[['Curto prazo · 30 dias',r.cur,'--grn'],['Médio prazo · até 6 meses',r.med,'--blue'],['Longo prazo · após 6 meses',r.lon,'--amb']].map(x=>`<div><span>${x[0]}</span><b class="money">${brl(x[1])}</b><div class="meter"><i style="width:${Math.max(3,x[1]/tot*100)}%;background:var(${x[2]})"></i></div></div>`).join('')}</div>`};
+const V={
+ painel(){const c=C[S.k],r=calc(c),tot=c.ct.reduce((a,x)=>a+x[1],0);const cnt=ETAPAS.map((_,i)=>S.d.part.filter(p=>p[3]===i+1).length);
+  const venc=S.d.cert.filter(x=>days(pd(x[2]))<=15).length;
+  return `<div class="hd"><div><h1>Olá, ${esc(c.n)}</h1><p>Visão geral da sua operação em licitações.</p></div><a class="b1" href="https://wa.me/5511994611040?text=${encodeURIComponent('Olá! Sou da '+c.n+' e preciso falar com a assessoria.')}">Falar com a assessoria</a></div>
+  <div class="kpi"><div class="k hi"><span>Contratos ativos</span><b class="money">${brl(tot)}</b><span>${c.ct.length} contrato(s)</span></div><div class="k"><span>Comissões a pagar à assessoria</span><b class="money">${brl(c.rec)}</b><span>${brl(c.r12)} nos próximos 12 meses</span></div><div class="k"><span>Participações em andamento</span><b>${S.d.part.filter(p=>p[3]<6).length}</b><span>demonstração</span></div><div class="k"><span>Certidões a renovar</span><b style="color:${venc?'var(--red)':'inherit'}">${venc}</b><span>vencidas ou em 15 dias</span></div></div>
+  <div class="panel"><h2>Comissões previstas por prazo <small>estimativa pelo prazo de cada contrato</small></h2>${hz(r,c)}</div>
+  <div class="panel"><h2>Participações por etapa <small>exemplo</small></h2><div class="pipe">${ETAPAS.map((e,i)=>`<div><b>${cnt[i]}</b><span>${e}</span></div>`).join('')}</div></div>
+  <div class="two"><div class="panel"><h2>Pendências</h2><p>${esc(c.pend)}</p>${c.mensAb?`<p style="margin-top:10px"><span class="pill r">Mensalidade em aberto</span> <b class="money">${brl(c.mensAb)}</b></p>`:'<p style="margin-top:10px"><span class="pill g">Mensalidades em dia</span></p>'}</div>
+  <div class="panel"><h2>Resultados de 2026 <small>exemplo</small></h2>${S.d.res.map(x=>`<p style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;margin:0"><span>${x[0]}</span><b>${x[1]}</b></p>`).join('')}</div></div>`},
+ participacoes(){const L=S.d.part.map((p,i)=>({p,i})).filter(o=>S.flt==='todos'||ETAPAS[o.p[3]-1]===S.flt);
+  return `<div class="hd"><div><h1>Participações</h1><p>Onde está cada licitação. Novas oportunidades aguardam sua decisão.</p></div></div><p class="sample">Participações de exemplo nesta demonstração.</p>
+  <div class="flt">${['todos',...ETAPAS].map(f=>`<button data-flt="${f}" aria-pressed="${S.flt===f}">${f==='todos'?'Todas':f}</button>`).join('')}</div>
+  <div class="panel"><table class="stack"><thead><tr><th>Órgão</th><th>Processo</th><th class="n">Valor estimado</th><th>Etapa</th><th>Sessão</th></tr></thead><tbody>${L.map(({p,i})=>{const d=S.dec[i];return `<tr><td><b>${esc(p[0])}</b>${p[3]===1?(d?`<div><span class="pill ${d==='s'?'g':'r'}">${d==='s'?'Você decidiu participar':'Você recusou'}</span></div>`:`<div class="dec"><button class="y" data-d="${i}" data-v="s">Participar</button><button data-d="${i}" data-v="n">Não participar</button></div>`):''}</td><td>${esc(p[1])}</td><td class="n money">${brl(p[2])}</td><td><span class="pill ${p[3]===6?'g':p[3]===1?'a':'bl'}">${ETAPAS[p[3]-1]}</span></td><td>${fd(pd(p[4]))}</td></tr>`}).join('')}</tbody></table></div>`},
+ contratos(){const c=C[S.k];
+  return `<div class="hd"><div><h1>Contratos</h1><p>Contratos conquistados, vigência e comissão de cada um.</p></div></div>
+  <div class="panel"><table class="stack"><thead><tr><th>Contrato</th><th class="n">Valor</th><th class="n">Comissão</th><th>Início</th><th>Término</th><th>Situação</th></tr></thead><tbody>${c.ct.map(x=>{const fim=pd(x[4]);const n=fim?days(fim):null;return `<tr><td><b>${esc(x[0])}</b>${n!==null&&n<90&&n>=0?`<div><span class="pill a">Vence em ${n} dias</span></div>`:''}</td><td class="n money">${brl(x[1])}</td><td class="n money">${x[2]}% · ${brl(x[1]*x[2]/100)}</td><td>${fd(pd(x[3]))}</td><td>${fd(fim)}</td><td><span class="pill ${/vigente/i.test(x[5])?'g':/pendente|aditivo/i.test(x[5])?'r':'a'}">${esc(x[5])}</span></td></tr>`}).join('')}</tbody></table></div>`},
+ comissoes(){const c=C[S.k],r=calc(c);
+  return `<div class="hd"><div><h1>Comissões e mensalidades</h1><p>O que está previsto, pago e em aberto com a assessoria.</p></div></div>
+  <div class="kpi"><div class="k hi"><span>Comissão total a vencer</span><b class="money">${brl(c.rec)}</b></div><div class="k"><span>Próximos 12 meses</span><b class="money">${brl(c.r12)}</b></div><div class="k"><span>Mensalidade</span><b class="money">${c.mens?brl(c.mens):'—'}</b></div><div class="k"><span>Pago ago–nov/26</span><b class="money">${brl(c.pago)}</b>${c.mensAb?`<span style="color:var(--red)">em aberto ${brl(c.mensAb)}</span>`:''}</div></div>
+  <div class="panel"><h2>Previsão por prazo</h2>${hz(r,c)}</div>
+  <div class="panel"><h2>Comissão por contrato <small>valor mensal estimado pela vigência</small></h2><table class="stack"><thead><tr><th>Contrato</th><th class="n">% </th><th class="n">Comissão total</th><th class="n">Por mês</th><th>Regra</th></tr></thead><tbody>${r.rows.map(o=>`<tr><td><b>${esc(o.x[0])}</b></td><td class="n">${o.x[2]}%</td><td class="n money">${brl(o.com)}</td><td class="n money">${brl(o.ms)}</td><td>${'Conforme pagamento do órgão'}</td></tr>`).join('')}</tbody></table></div>`},
+ certidoes(){const L=[...S.d.cert].sort((a,b)=>pd(a[2])-pd(b[2]));
+  return `<div class="hd"><div><h1>Certidões e habilitação</h1><p>Validade de cada documento. A renovação é feita pela nossa equipe.</p></div></div><p class="sample">Validades de exemplo.</p>
+  <div class="panel"><table class="stack"><thead><tr><th>Documento</th><th>Validade</th><th>Situação</th></tr></thead><tbody>${L.map(x=>{const n=days(pd(x[2]));return `<tr><td><b>${x[0]}</b></td><td>${fd(pd(x[2]))}</td><td><span class="pill ${n<0?'r':n<=15?'a':'g'}">${n<0?'Vencida':n<=15?'Vence em '+n+' dias':'Em dia'}</span></td></tr>`}).join('')}</tbody></table></div>`}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-flt],[data-d]');if(!t)return;
+ if(t.dataset.tab)go(t.dataset.tab);else if(t.dataset.flt){S.flt=t.dataset.flt;go('participacoes')}else{S.dec[t.dataset.d]=t.dataset.v;st.set('ac_dec_'+S.k,S.dec);go('participacoes')}});
+window.addEventListener('hashchange',()=>{if(S.k&&location.hash.slice(1)!==S.tab)go(location.hash.slice(1))});
+const sv=st.get('ac_k');if(sv&&C[sv])enter(sv);
+}
+</script>
+</body>
+</html>

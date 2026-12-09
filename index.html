@@ -1,689 +1,356 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mundo Licitações | Assessoria de Alta Performance</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D4XZ2MZ1ZJ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-D4XZ2MZ1ZJ');
-    </script>
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Transforme o Governo no seu maior cliente. Assessoria comercial, contábil e jurídica de alta performance para licitações públicas.">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary': '#0B1221',
-                        'gold': '#EAB308',
-                        'gold-light': '#FACC15',
-                        'whatsapp': '#25D366',
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <!-- External Dependencies CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary-blue: #0B1221;
-            --gold-accent: #EAB308;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.1);
-        }
-
-        * {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--primary-blue);
-            color: #f8fafc;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        .glass-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            border-radius: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .glass-card:hover {
-            border-color: var(--gold-accent);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-        }
-
-        .gold-gradient {
-            background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .gold-button {
-            background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
-            color: #0b1221;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .gold-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(234, 179, 8, 0.3);
-        }
-
-        .whatsapp-button {
-            background-color: #25D366;
-            color: white;
-            transition: all 0.3s ease;
-        }
-
-        .whatsapp-button:hover {
-            background-color: #128C7E;
-            transform: scale(1.05);
-            box-shadow: 0 0 25px rgba(37, 211, 102, 0.4);
-        }
-
-        .hero-gradient {
-            background: radial-gradient(circle at center, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
-        }
-
-        .timeline-line {
-            background: linear-gradient(to bottom, transparent, var(--gold-accent), transparent);
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--primary-blue);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--gold-accent);
-        }
-
-        .reveal-text {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.8s ease-out;
-        }
-
-        .reveal-text.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .floating-wa {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 100;
-            animation: pulse-wa 2s infinite;
-        }
-
-        @keyframes pulse-wa {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mundo Licitações</title>
+<meta name="description" content="Assessoria completa em licitações públicas e tecnologia para licitantes: monitoramento, análise de edital, proposta, habilitação, disputa e gestão de contratos.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante e direto, de quem vende para o governo todo dia.
+   IDEA: a linha de metrô do processo licitatório — do edital ao contrato, estação por estação.
+   PICTURE: um mapa de metrô grande com as 6 estações e a linha chegando em "Contrato assinado".
+   COLOUR: branco, azul #0a5cff dominante, âmbar #ffb400 e verde #00a05a de apoio, preto; noite #0e1116.
+   TYPE: Figtree 800 + Figtree. LAYOUT: bandas largas, a linha azul atravessando a página. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--alt:light-dark(#f2f5fa,#151a22);--ink:light-dark(#0f1218,#eef1f6);--mut:light-dark(#555e6c,#9aa3b2);--line:light-dark(#e2e6ee,#262c38);--blue:#0a5cff;--amb:#ffb400;--grn:#00a05a;--red:#e6261f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:800}h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}.in{max-width:1240px;margin:0 auto}.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent}
+.b1{background:var(--amb);color:#0f1218}.b2{border-color:currentColor}.btn:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--mut);max-width:62ch;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="selection:bg-gold selection:text-primary">
+<body>
 
-    <!-- Floating WhatsApp -->
-    <a href="https://wa.me/5511994611040" target="_blank" class="floating-wa w-16 h-16 bg-whatsapp rounded-full flex items-center justify-center text-white shadow-2xl transition-transform hover:scale-110">
-        <i data-lucide="message-circle" class="w-8 h-8"></i>
-    </a>
+<style>
+.nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap}
+.menu{display:flex;gap:6px 22px;flex-wrap:nowrap;margin-left:auto;overflow-x:auto;font-size:16px;font-weight:700}.menu a{flex:none;text-decoration:none;white-space:nowrap;padding:10px 0;color:var(--ink);border-bottom:3px solid transparent}.menu a:hover,.menu a:focus-visible{border-color:var(--amb)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+@media(max-width:1240px){.nav .in{flex-wrap:wrap;row-gap:0}.menu{order:3;width:100%;margin-left:0;justify-content:center;flex-wrap:wrap;padding-bottom:8px}}
+@media(max-width:860px){
+ .nav .in{flex-wrap:wrap;gap:8px 12px;padding:10px 16px 0}.logo{font-size:18px}.nav .btn{margin-left:auto;min-height:44px;padding:0 14px;font-size:15px}
+ .menu{order:3;width:100%;margin:0 -16px;padding:4px 16px 10px;gap:8px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}
+ .menu a{flex:none;scroll-snap-align:start;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--alt);font-size:16px}
+ .band{padding-inline:20px}body{font-size:18px}
+ .lead{font-size:19px}.hero h1{font-size:clamp(34px,9vw,44px)}h2{font-size:clamp(28px,8vw,36px)}h3{font-size:21px}
+ .btn{min-height:54px;font-size:17px;padding:0 24px}.hero .cta .btn,.plan .btn,.area .btn,.nextb .btn,.par .btn,.inv .btn{width:100%;justify-content:center}
+ .step p,.chip p,.card p,.cols p,.plan ul{font-size:17px}.ce td a{font-size:16px;display:inline-block;padding:8px 0}
+ .dg form{flex-direction:column}.dg input{font-size:20px;min-height:60px}.dg button{width:100%;justify-content:center}
+ .nums b{font-size:clamp(28px,9vw,40px)}.nums span{font-size:16px}
+}
+</style>
+<header class="nav"><div class="in">
+  <a class="logo" href="#inicio"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0a5cff"/><path d="M12 40 L25 27 L35 37 L52 18" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="27" r="5" fill="#ffb400"/><circle cx="52" cy="18" r="5" fill="#00a05a"/></svg>Mundo Licitações</a>
+  <nav class="menu" aria-label="Seções"><a href="#assessoria">Assessoria</a><a href="#segmentos">Segmentos</a><a href="#diagnostico">Certidões e Habilitação</a><a href="#tecnologia">Tecnologia</a><a href="#parceiros">Parceiros</a><a href="#investidores">Investidores</a><a href="#contato">Contato</a></nav>
+  <a class="btn b1" href="area-cliente.html">Área do cliente</a>
+</div></header>
 
-    <!-- Header -->
-    <header class="fixed top-0 left-0 w-full z-50 py-4 transition-all duration-300">
-        <div class="container mx-auto px-6 flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <img src="logo.png" alt="Mundo Licitações Logo" class="h-10 md:h-12 w-auto">
-            </div>
-            
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
-                <a href="#solucoes" class="hover:text-gold transition-colors">Soluções</a>
-                <a href="#tecnologia" class="hover:text-gold transition-colors">Tecnologia</a>
-                <a href="#planos" class="hover:text-gold transition-colors">Planos</a>
-                <a href="#jornada" class="hover:text-gold transition-colors">Jornada</a>
-                <a href="#contato" class="hover:text-gold transition-colors">Contato</a>
-            </nav>
-            
-            <div class="hidden md:block">
-                <a href="https://wa.me/5511994611040" target="_blank" class="gold-button px-6 py-2.5 rounded-full text-sm font-bold">
-                    Falar com um Especialista
-                </a>
-            </div>
-            
-            <button id="mobile-menu-btn" class="md:hidden text-white">
-                <i data-lucide="menu" class="w-8 h-8"></i>
-            </button>
-        </div>
-        
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-slate-900/95 backdrop-blur-xl border-t border-white/10 flex-col p-6 space-y-4 md:hidden">
-            <a href="#solucoes" class="text-lg font-medium">Soluções</a>
-            <a href="#tecnologia" class="text-lg font-medium">Tecnologia</a>
-            <a href="#planos" class="text-lg font-medium">Planos</a>
-            <a href="#jornada" class="text-lg font-medium">Jornada</a>
-            <a href="https://wa.me/5511994611040" target="_blank" class="gold-button px-6 py-3 rounded-xl text-center font-bold">Falar com um Especialista</a>
-        </div>
-    </header>
+<style>
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.hbg{position:absolute;inset:0;z-index:-1;display:none}.hbg.on{display:block}.hbg img,.hbg video{width:100%;height:100%;object-fit:cover}.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,40,140,.92),rgba(10,92,255,.55))}
+.edit{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-direction:column;gap:8px;align-items:flex-end}.edit button,.edit label{min-height:44px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);padding:0 16px;font:700 15px Figtree,sans-serif;display:inline-flex;align-items:center;cursor:pointer}.edit .pn{display:none;flex-direction:column;gap:8px;align-items:flex-end}.edit.open .pn{display:flex}
+[contenteditable=true]{outline:2px dashed var(--amb);outline-offset:4px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,60px)}.hero .lead{color:#dbe6ff}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.hero .b2{color:#fff}
+.map{position:relative;aspect-ratio:6/5;width:100%}.map svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.map{aspect-ratio:6/5;max-width:560px}}
+@keyframes run{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}.track{stroke-dasharray:900;animation:run 2.4s ease-out both}
+</style>
+<section class="band hero" id="inicio"><div class="hbg" id="hbg"></div><div class="in">
+  <div>
+    <h1>Do edital ao contrato assinado, com quem vive licitação todos os dias</h1>
+    <p class="lead">Assessoria completa em licitações públicas pela Lei 14.133/2021 e tecnologia própria para monitorar, analisar, disputar e gerir contratos com o governo.</p>
+    <div class="cta"><a class="btn b1" href="https://wa.me/5511994611040?text=Ol%C3%A1%2C%20quero%20conhecer%20a%20assessoria%20da%20Mundo%20Licita%C3%A7%C3%B5es">Falar no WhatsApp</a><a class="btn b2" href="#assessoria">Como trabalhamos</a></div>
+  </div>
+  <div class="map" role="img" aria-label="Linha do processo: monitoramento, análise do edital, proposta, disputa, habilitação e contrato assinado">
+    <svg viewBox="0 0 600 500" font-family="Figtree,sans-serif">
+      <path d="M40 430 H190 L270 350 V230 L350 150 H560" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="track" d="M40 430 H190 L270 350 V230 L350 150 H560" fill="none" stroke="#ffb400" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#fff" stroke="#0f1218" stroke-width="5">
+        <circle cx="40" cy="430" r="15"/><circle cx="190" cy="430" r="15"/><circle cx="270" cy="350" r="15"/><circle cx="270" cy="230" r="15"/><circle cx="350" cy="150" r="15"/>
+      </g>
+      <circle cx="560" cy="150" r="26" fill="#00a05a" stroke="#fff" stroke-width="6"/><path d="M547 150 l9 9 17-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#fff" font-size="19" font-weight="600">
+        <text x="40" y="475" text-anchor="middle">Monitoramento</text>
+        <text x="190" y="475" text-anchor="middle">Análise</text>
+        <text x="296" y="356">Proposta</text>
+        <text x="296" y="236">Disputa</text>
+        <text x="350" y="118" text-anchor="middle">Habilitação</text>
+        <text x="560" y="210" text-anchor="middle" font-weight="800" font-size="22">Contrato</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
 
-    <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
-        <div class="absolute inset-0 z-0">
-            <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent z-10"></div>
-            <img src="hero_img.png" alt="Tecnologia e Governo" class="w-full h-full object-cover">
-        </div>
-        
-        <div class="container mx-auto px-6 relative z-20">
-            <div class="max-w-3xl" data-aos="fade-right">
-                <span class="inline-block px-4 py-1.5 rounded-full bg-gold/10 border border-gold/20 text-gold text-xs font-bold tracking-widest uppercase mb-6">
-                    Mundo Licitações - Inovação & Tecnologia
-                </span>
-                <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] mb-8">
-                    Transforme o <span class="gold-gradient">Governo</span> no seu Maior Cliente.
-                </h1>
-                <p class="text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl">
-                    Garantimos fluxo de caixa e estabilidade para sua operação por até 10 anos através de licitações públicas com dotação orçamentária carimbada.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="https://wa.me/5511994611040" target="_blank" class="gold-button px-8 py-4 rounded-full font-bold text-center">
-                        Consultoria Gratuita
-                    </a>
-                    <a href="#tecnologia" class="bg-white/5 hover:bg-white/10 border border-white/20 px-8 py-4 rounded-full font-bold text-center backdrop-blur-sm transition-all">
-                        Conheça o Mundo System
-                    </a>
-                </div>
-                
-                <div class="mt-16 flex items-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-                    <p class="text-sm font-semibold text-slate-400">REFERÊNCIA EM:<br>ALTA PERFORMANCE</p>
-                    <div class="h-px w-20 bg-slate-700"></div>
-                    <div class="flex gap-6">
-                        <span class="text-xs tracking-widest uppercase font-bold">COMERCIAL</span>
-                        <span class="text-xs tracking-widest uppercase font-bold">CONTÁBIL</span>
-                        <span class="text-xs tracking-widest uppercase font-bold">JURÍDICO</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Animated Scroll Indicator -->
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
-            <i data-lucide="chevron-down" class="w-6 h-6"></i>
-        </div>
-    </section>
+<style>
+.nums{background:var(--alt)}.nums .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.nums b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.05;color:var(--blue);white-space:nowrap}.nums span{color:var(--mut);font-size:15px}
+.nums small{grid-column:1/-1;color:var(--mut);font-size:13px}
+@media(max-width:700px){.nums .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band nums" style="padding-block:40px"><div class="in">
+  <div><b>38</b><span>contratos públicos acompanhados</span></div>
+  <div><b>R$ 76,7 mi</b><span>em contratos sob gestão</span></div>
+  <div><b>10+</b><span>empresas assessoradas</span></div>
+  <div><b>24 h</b><span>de monitoramento automático de editais</span></div>
+  <small>Números da carteira de clientes em novembro de 2026.</small>
+</div></section>
 
-    <!-- Pillars Section -->
-    <section id="solucoes" class="py-24 bg-slate-900/50">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-5xl font-bold mb-4">Nossos Pilares de Atuação</h2>
-                <p class="text-slate-400 max-w-2xl mx-auto">Uma assessoria 360º que combina inteligência estratégica com blindagem operacional completa.</p>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Comercial -->
-                <div class="glass-card p-8" data-aos="fade-up" data-aos-delay="0">
-                    <div class="w-14 h-14 bg-blue-500/10 rounded-2xl flex items-center justify-center text-blue-400 mb-6">
-                        <i data-lucide="trending-up" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">Comercial</h3>
-                    <p class="text-slate-400 mb-6 font-light">Prospecção ativa e intermediação estratégica em negócios públicos e privados. Mapeamos as melhores oportunidades para o seu nicho.</p>
-                    <ul class="text-sm space-y-3 text-slate-300">
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Prospecção Ativa</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Intermediação Estratégica</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Network Governamental</li>
-                    </ul>
-                </div>
-                
-                <!-- Contábil -->
-                <div class="glass-card p-8" data-aos="fade-up" data-aos-delay="100">
-                    <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center text-gold mb-6">
-                        <i data-lucide="file-text" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">Contábil</h3>
-                    <p class="text-slate-400 mb-6 font-light">Blindagem fiscal, balanços patrimoniais e licenciamentos. Garantimos que sua empresa esteja 100% habilitada para vencer.</p>
-                    <ul class="text-sm space-y-3 text-slate-300">
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Blindagem Fiscal</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Balanços Patrimoniais</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Habilitação Plena</li>
-                    </ul>
-                </div>
-                
-                <!-- Jurídico -->
-                <div class="glass-card p-8" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-14 h-14 bg-red-500/10 rounded-2xl flex items-center justify-center text-red-400 mb-6">
-                        <i data-lucide="shield" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">Jurídico</h3>
-                    <p class="text-slate-400 mb-6 font-light">Análise de editais, impugnações e defesas administrativas estratégicas lideradas por especialistas em direito administrativo.</p>
-                    <ul class="text-sm space-y-3 text-slate-300">
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Análise de Editais</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Defesas Estratégicas</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Impugnações Rápidas</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;counter-reset:s}
+.step{border-top:6px solid var(--blue);background:var(--alt);border-radius:0 0 18px 18px;padding:22px}
+.step h3{margin-bottom:8px}.step p{color:var(--mut);font-size:16px}
+.step:nth-child(3n+2){border-color:var(--amb)}.step:nth-child(3n){border-color:var(--grn)}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="assessoria"><div class="in">
+  <h2>Assessoria em cada estação do processo</h2>
+  <p class="lead">Cuidamos do comercial, do contábil e do jurídico da sua participação. Você decide onde disputar; nós preparamos tudo e acompanhamos até o pagamento.</p>
+  <div class="steps">
+    <div class="step"><h3>Monitoramento e triagem</h3><p>Perfis de busca por segmento, região e porte. Todo dia você recebe só as oportunidades aderentes, com prazo e valor estimado.</p></div>
+    <div class="step"><h3>Análise do edital</h3><p>Objeto, exigências de habilitação (arts. 62 a 70), atestados e CAT, riscos, benefícios ME/EPP e pontos para impugnação (art. 164).</p></div>
+    <div class="step"><h3>Regularização e documentos</h3><p>Certidões, balanço, índices econômicos e acervo técnico organizados e com validade controlada.</p></div>
+    <div class="step"><h3>Proposta e planilha</h3><p>Composição de custos, BDI, planilha orçamentária e proposta dentro das regras do edital.</p></div>
+    <div class="step"><h3>Disputa e habilitação</h3><p>Acompanhamento da sessão, atendimento às convocações do pregoeiro, envio de anexos, recursos e contrarrazões.</p></div>
+    <div class="step"><h3>Cadastro no SICAF e nos portais</h3><p>Cadastramos e mantemos sua empresa no SICAF, Compras.gov.br, BEC-SP, BLL, Licitar Digital e demais portais, com documentos sempre atualizados.</p></div>
+    <div class="step"><h3>Atestados e acervo técnico</h3><p>Modelos de atestado de capacidade técnica, coleta junto aos contratantes e registro no CREA, CAU, CRA e órgãos fiscalizadores para gerar CAT e CAO.</p></div>
+    <div class="step"><h3>Certidões na nossa plataforma</h3><p>Todas as certidões organizadas no app Mundo Cliente, com alerta de vencimento e renovação feita pela nossa equipe.</p></div>
+    <div class="step"><h3>Contrato e gestão</h3><p>Assinatura, ordens de serviço, medições, aditivos, reajustes e atestados de capacidade ao final.</p></div>
+  </div>
+</div></section>
 
-    <!-- Technology Section -->
-    <section id="tecnologia" class="py-24">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col lg:flex-row items-center gap-16">
-                <div class="lg:w-1/2" data-aos="fade-right">
-                    <h2 class="text-4xl md:text-5xl font-bold mb-6">A <span class="gold-gradient">Inteligência Artificial</span> a favor do seu Faturamento</h2>
-                    <p class="text-slate-300 mb-8 leading-relaxed">
-                        Nossos analistas e gestores operam com ferramentas de ponta para escalar seus resultados. O <strong>Mundo System</strong> é o motor tecnológico que garante que nenhuma oportunidade escape do seu radar.
-                    </p>
-                    
-                    <div class="grid sm:grid-cols-2 gap-6">
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                            <i data-lucide="search" class="w-6 h-6 text-gold mt-1"></i>
-                            <div>
-                                <h4 class="font-bold mb-1">Varredura 24/7</h4>
-                                <p class="text-sm text-slate-400">Monitoramento constante de novos pregões em todo o país.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                            <i data-lucide="bell" class="w-6 h-6 text-gold mt-1"></i>
-                            <div>
-                                <h4 class="font-bold mb-1">Certidões Automáticas</h4>
-                                <p class="text-sm text-slate-400">Controle automatizado de validade de todos os documentos.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                            <i data-lucide="layout-dashboard" class="w-6 h-6 text-gold mt-1"></i>
-                            <div>
-                                <h4 class="font-bold mb-1">Gestão via CRM</h4>
-                                <p class="text-sm text-slate-400">Controle total dos seus contratos governamentais em tempo real.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                            <i data-lucide="cpu" class="w-6 h-6 text-gold mt-1"></i>
-                            <div>
-                                <h4 class="font-bold mb-1">IA de Viabilidade</h4>
-                                <p class="text-sm text-slate-400">Algoritmo que analisa editais e estima chances de vitória.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="lg:w-1/2 relative" data-aos="zoom-in">
-                    <div class="absolute -inset-4 bg-gold/20 blur-3xl opacity-20 animate-pulse"></div>
-                    <div class="relative glass-card p-4 overflow-hidden">
-                        <div class="bg-slate-950 rounded-lg p-6 border border-white/10">
-                            <div class="flex items-center justify-between mb-8">
-                                <span class="text-xs font-mono text-gold">SYSTEM_STATUS: ACTIVE</span>
-                                <div class="flex gap-1.5">
-                                    <div class="w-2.5 h-2.5 rounded-full bg-red-500/50"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/50"></div>
-                                    <div class="w-2.5 h-2.5 rounded-full bg-green-500/50"></div>
-                                </div>
-                            </div>
-                            <div class="space-y-4 font-mono text-xs">
-                                <div class="text-blue-400">> Scanning federal_gov_v23_API...</div>
-                                <div class="text-green-400">[SUCCESS] Opportunidade detectada: Pregão Eletrônico 45/2024</div>
-                                <div class="text-slate-500">Valor Estimado: R$ 4.520.000,00</div>
-                                <div class="text-slate-500">Dotação: Garantida (Imutável)</div>
-                                <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-                                    <div class="h-full bg-gold w-3/4 animate-pulse"></div>
-                                </div>
-                                <div class="text-gold mt-4">Calculando viabilidade via IA... [98.2%]</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+.seg{background:var(--alt)}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
+.chip{background:var(--bg);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.chip svg{width:40px;height:40px}.chip .sc{width:calc(100% + 40px);height:auto;aspect-ratio:16/9;margin:-20px -20px 4px;border-radius:18px 18px 0 0;display:block}.chip p{color:var(--mut);font-size:15px}
+@media(max-width:960px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.chips{grid-template-columns:minmax(0,1fr)}}
+.cap{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.cap ul{margin:12px 0 0;padding-left:20px;color:var(--mut)}
+@media(max-width:860px){.cap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band seg" id="segmentos"><div class="in">
+  <h2>Segmentos em que atuamos</h2>
+  <p class="lead">Atendemos empresas com capacidade técnica comprovada nestes ramos, em São Paulo e em outros estados.</p>
+  <div class="chips" id="chips"></div>
+  <div class="cap" id="capacidade">
+    <div>
+      <h3 style="font-size:26px">Capacidade técnica e econômica organizada</h3>
+      <p class="lead" style="font-size:17px">Mantemos o acervo de cada empresa assessorada pronto para o próximo edital:</p>
+      <ul><li>Atestados de capacidade técnica por objeto, quantitativo e região</li><li>CAT e CAO dos responsáveis técnicos</li><li>Balanço, patrimônio líquido e índices LG, SG e LC</li><li>Certidões com alerta de vencimento</li></ul>
+    </div>
+    <div style="background:var(--bg);border-radius:20px;padding:24px">
+      <p style="font-weight:800;margin-bottom:12px">Antes de disputar, respondemos:</p>
+      <p style="color:var(--mut)">A empresa tem atestado compatível com a parcela relevante? O patrimônio atende? Falta alguma certidão? Vale a pena participar por esse preço?</p>
+      <a class="btn b1" style="margin-top:18px" href="#contato">Avaliar minha empresa</a>
+    </div>
+  </div>
+</div></section>
 
-    <!-- Victory Journey -->
-    <section id="jornada" class="py-24 bg-slate-900/30">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-4xl font-bold mb-4">Jornada da Vitória</h2>
-                <p class="text-slate-400">O caminho validado para escalar o seu faturamento com segurança.</p>
-            </div>
-            
-            <div class="max-w-4xl mx-auto relative">
-                <!-- Vertical Line -->
-                <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-gold/50 to-transparent -translate-x-1/2 hidden md:block"></div>
-                
-                <div class="space-y-16">
-                    <!-- Step 01 -->
-                    <div class="relative flex flex-col md:flex-row items-center" data-aos="fade-up">
-                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
-                            <h4 class="text-2xl font-bold mb-2">01. Regularização</h4>
-                            <p class="text-slate-400">Blindagem fiscal e jurídica completa. Organizamos sua casa para os maiores duelos.</p>
-                        </div>
-                        <div class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-primary border-4 border-gold z-10 -translate-x-1/2 flex items-center justify-center">
-                            <div class="w-2 h-2 rounded-full bg-gold"></div>
-                        </div>
-                        <div class="md:w-1/2 md:pl-12"></div>
-                    </div>
-                    
-                    <!-- Step 02 -->
-                    <div class="relative flex flex-col md:flex-row items-center" data-aos="fade-up">
-                        <div class="md:w-1/2 md:pr-12"></div>
-                        <div class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-primary border-4 border-gold z-10 -translate-x-1/2 flex items-center justify-center">
-                            <div class="w-2 h-2 rounded-full bg-gold"></div>
-                        </div>
-                        <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
-                            <h4 class="text-2xl font-bold mb-2">02. Habilitação</h4>
-                            <p class="text-slate-400">Preparação minuciosa de documentos e atestados. Zero risco de inabilitação técnica.</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Step 03 -->
-                    <div class="relative flex flex-col md:flex-row items-center" data-aos="fade-up">
-                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
-                            <h4 class="text-2xl font-bold mb-2">03. Inteligência</h4>
-                            <p class="text-slate-400">Análise técnica de editais e precificação estratégica com foco em margem real.</p>
-                        </div>
-                        <div class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-primary border-4 border-gold z-10 -translate-x-1/2 flex items-center justify-center">
-                            <div class="w-2 h-2 rounded-full bg-gold"></div>
-                        </div>
-                        <div class="md:w-1/2 md:pl-12"></div>
-                    </div>
-                    
-                    <!-- Step 04 -->
-                    <div class="relative flex flex-col md:flex-row items-center" data-aos="fade-up">
-                        <div class="md:w-1/2 md:pr-12"></div>
-                        <div class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-primary border-4 border-gold z-10 -translate-x-1/2 flex items-center justify-center">
-                            <div class="w-2 h-2 rounded-full bg-gold"></div>
-                        </div>
-                        <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
-                            <h4 class="text-2xl font-bold mb-2">04. Pregão</h4>
-                            <p class="text-slate-400">Participação estratégica em leilões via bots e operadores seniores de alta performance.</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Step 05 -->
-                    <div class="relative flex flex-col md:flex-row items-center" data-aos="fade-up">
-                        <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
-                            <h4 class="text-2xl font-bold mb-2">05. Contrato</h4>
-                            <p class="text-slate-400">Assinatura do contrato de longo prazo. Estabilidade garantida para os próximos anos.</p>
-                        </div>
-                        <div class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-primary border-4 border-gold z-10 -translate-x-1/2 flex items-center justify-center">
-                            <div class="w-2 h-2 rounded-full bg-gold"></div>
-                        </div>
-                        <div class="md:w-1/2 md:pl-12"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+.tec .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.card{border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .tg{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.card p{color:var(--mut);font-size:16px}
+.app{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:40px;background:var(--blue);color:#fff;border-radius:24px;padding:clamp(22px,4vw,44px)}
+.app p{color:#dbe6ff}.phone{justify-self:center;width:min(240px,100%)}
+@media(max-width:860px){.tec .grid{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tec" id="tecnologia"><div class="in">
+  <h2>Tecnologia para licitantes</h2>
+  <p class="lead">As ferramentas que usamos na nossa operação, disponíveis para a sua empresa.</p>
+  <div class="grid" id="prods"></div>
+  <div class="app">
+    <div>
+      <h3 style="font-size:28px">App Mundo Cliente</h3>
+      <p style="margin-top:10px">Seus processos, decisões de participação, agenda de sessões, certidões e contratos na palma da mão, com alertas de prazo e conversa direta com a assessoria.</p>
+      <a class="btn b1" style="margin-top:20px" href="#area-cliente">Acessar</a>
+    </div>
+    <svg class="phone" viewBox="0 0 240 420" aria-hidden="true">
+      <rect x="6" y="6" width="228" height="408" rx="34" fill="#0f1218"/><rect x="18" y="18" width="204" height="384" rx="24" fill="#fff"/>
+      <rect x="32" y="40" width="176" height="92" rx="16" fill="#0a5cff"/><rect x="44" y="54" width="80" height="8" rx="4" fill="#bcd0ff"/><rect x="44" y="72" width="120" height="16" rx="5" fill="#fff"/>
+      <path d="M48 112 H192" stroke="#ffb400" stroke-width="5" stroke-linecap="round"/><g fill="#fff"><circle cx="48" cy="112" r="6"/><circle cx="96" cy="112" r="6"/><circle cx="144" cy="112" r="6"/></g><circle cx="192" cy="112" r="7" fill="#00a05a"/>
+      <g fill="#f2f5fa"><rect x="32" y="146" width="54" height="54" rx="12"/><rect x="93" y="146" width="54" height="54" rx="12"/><rect x="154" y="146" width="54" height="54" rx="12"/><rect x="32" y="214" width="176" height="52" rx="12"/><rect x="32" y="276" width="176" height="52" rx="12"/><rect x="32" y="338" width="176" height="44" rx="12"/></g>
+      <rect x="44" y="230" width="90" height="8" rx="4" fill="#0f1218"/><rect x="150" y="228" width="44" height="14" rx="7" fill="#ffe2a0"/><rect x="44" y="292" width="110" height="8" rx="4" fill="#0f1218"/><rect x="150" y="290" width="44" height="14" rx="7" fill="#bfe8d2"/>
+    </svg>
+  </div>
+</div></section>
 
-    <!-- Plans Section -->
-    <section id="planos" class="py-24">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-4xl font-bold mb-4">Escolha sua Estratégia</h2>
-                <p class="text-slate-400">Diferentes níveis de operação para diferentes momentos do seu negócio.</p>
-            </div>
-            
-            <div class="grid lg:grid-cols-3 gap-8">
-                <!-- Start -->
-                <div class="glass-card p-8 flex flex-col border-white/5" data-aos="fade-up" data-aos-delay="0">
-                    <h4 class="text-xl font-bold mb-2">Assessoria Start</h4>
-                    <p class="text-slate-400 text-sm mb-6">Validação rápida e baixa exposição.</p>
-                    <div class="mb-8">
-                        <span class="text-4xl font-bold underline decoration-gold">Consultar</span>
-                    </div>
-                    <ul class="space-y-4 mb-8 flex-grow text-sm text-slate-300">
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Varredura de Oportunidades</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Gestão de Certidões</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Analista Júnior de Licitação</li>
-                        <li class="flex items-center gap-3 opacity-30"><i data-lucide="x-circle" class="w-5 h-5"></i> Gestor Exclusivo</li>
-                    </ul>
-                    <a href="https://wa.me/5511994611040" target="_blank" class="w-full py-3 rounded-xl border border-white/20 text-center font-bold hover:bg-white/10 transition-all">Começar Agora</a>
-                </div>
-                
-                <!-- Elite (Featured) -->
-                <div class="glass-card p-8 flex flex-col border-gold/50 relative transform scale-105 shadow-2xl z-10" data-aos="fade-up" data-aos-delay="100">
-                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold text-primary text-[10px] font-bold px-4 py-1 rounded-full uppercase tracking-widest">
-                        Mais Requisitado
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Elite Full Service</h4>
-                    <p class="text-gold text-sm mb-6">Hegemonia Total e Grandes Volumes.</p>
-                    <div class="mb-8">
-                        <span class="text-4xl font-bold underline decoration-gold">Hegemonia</span>
-                    </div>
-                    <ul class="space-y-4 mb-8 flex-grow text-sm text-slate-200">
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Tudo do plano Start</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Gestor Exclusivo de Licitações</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Blindagem Jurídica Ilimitada</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Operação de Pregões Seniores</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Inteligência de Mercado</li>
-                    </ul>
-                    <a href="https://wa.me/5511994611040" target="_blank" class="w-full py-4 rounded-xl gold-button text-center font-bold">Quero Escalar Agora</a>
-                </div>
-                
-                <!-- Mundo System -->
-                <div class="glass-card p-8 flex flex-col border-white/5" data-aos="fade-up" data-aos-delay="200">
-                    <h4 class="text-xl font-bold mb-2">Mundo System</h4>
-                    <p class="text-slate-400 text-sm mb-6">Tecnologia para sua equipe operar.</p>
-                    <div class="mb-8">
-                        <span class="text-4xl font-bold underline decoration-gold">SaaS</span>
-                    </div>
-                    <ul class="space-y-4 mb-8 flex-grow text-sm text-slate-300">
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Licença de Software</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Radar IA Integrado</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Treinamento de Equipe Interna</li>
-                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-gold"></i> Regularização e Certidões</li>
-                    </ul>
-                    <a href="https://wa.me/5511994611040" target="_blank" class="w-full py-3 rounded-xl border border-white/20 text-center font-bold hover:bg-white/10 transition-all">Consulte Planos</a>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+.par{background:var(--ink);color:var(--bg)}.par .lead{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.cols div{border-left:4px solid var(--amb);padding-left:16px}.cols p{opacity:.8;font-size:16px;margin-top:6px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band par" id="parceiros"><div class="in">
+  <h2>Quer vender para o governo com a nossa estrutura?</h2>
+  <p class="lead">Fabricantes, distribuidores e prestadores de serviço podem participar de pregões e concorrências junto com as empresas do nosso grupo e com os nossos clientes.</p>
+  <div class="cols">
+    <div><h3>Você fornece</h3><p>Produto, serviço ou mão de obra, com preço e capacidade de entrega.</p></div>
+    <div><h3>Nós disputamos</h3><p>Encontramos o edital, montamos a proposta e cuidamos da habilitação e da sessão.</p></div>
+    <div><h3>Todos ganham</h3><p>Remuneração por comissão sobre o contrato, combinada antes de cada participação.</p></div>
+  </div>
+  <a class="btn b1" style="margin-top:32px" href="https://wa.me/5511994611040?text=Ol%C3%A1%2C%20quero%20participar%20de%20licita%C3%A7%C3%B5es%20com%20a%20Mundo">Quero ser parceiro</a>
+</div></section>
 
-    <!-- Trust Section -->
-    <section class="py-24 bg-gold/5">
-        <div class="container mx-auto px-6">
-            <div class="max-w-4xl mx-auto glass-card p-12 border-gold/20" data-aos="zoom-in">
-                <div class="flex flex-col md:flex-row items-center gap-12">
-                    <div class="md:w-1/3">
-                        <div class="w-32 h-32 bg-gold/20 rounded-full flex items-center justify-center border-4 border-gold/40">
-                            <i data-lucide="lock" class="w-16 h-16 text-gold"></i>
-                        </div>
-                    </div>
-                    <div class="md:w-2/3">
-                        <h3 class="text-3xl font-bold mb-4">Segurança Inabalável: <span class="text-gold">Nota de Empenho</span></h3>
-                        <p class="text-slate-300 mb-6 leading-relaxed">
-                            O documento mais seguro do direito administrativo brasileiro. No momento do empenho, o recurso já está separado no orçamento especificamente para sua empresa.
-                        </p>
-                        <div class="bg-primary/50 p-4 rounded-lg border-l-4 border-gold italic text-sm text-slate-400">
-                            "Risco mínimo de inadimplência. É o único mercado onde o pagador já reserva o dinheiro antes de você entregar o serviço."
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.plan{border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.plan.hot{border:3px solid var(--blue)}.plan ul{margin:0;padding-left:20px;color:var(--mut);font-size:16px;flex:1}
+.plan .tg{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--amb);color:#0f1218}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="planos" style="background:var(--alt)"><div class="in">
+  <h2>Planos</h2>
+  <p class="lead">Mensalidade de assessoria mais comissão sobre contratos conquistados. Valores sob consulta, conforme segmento e volume.</p>
+  <div class="plans">
+    <div class="plan"><h3>Start</h3><ul><li>Monitoramento e triagem diária</li><li>Análise de até 4 editais por mês</li><li>Controle de certidões</li><li>App Mundo Cliente</li></ul><a class="btn b2" href="#contato">Pedir proposta</a></div>
+    <div class="plan hot"><span class="tg">Mais procurado</span><h3>Completo</h3><ul><li>Tudo do Start</li><li>Propostas, planilhas e habilitação</li><li>Acompanhamento das sessões, recursos e contrarrazões</li><li>Gestão de contratos e medições</li></ul><a class="btn b1" href="#contato">Pedir proposta</a></div>
+    <div class="plan"><h3>Mundo System</h3><ul><li>Licença das nossas ferramentas para a sua equipe</li><li>Triagem automática, analista de edital e CRM</li><li>Gestão de contratos com portal do cliente</li><li>Implantação e treinamento</li></ul><a class="btn b2" href="#contato">Pedir demonstração</a></div>
+  </div>
+</div></section>
 
-    <!-- Contact Section -->
-    <section id="contato" class="py-24">
-        <div class="container mx-auto px-6">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div data-aos="fade-right">
-                    <h2 class="text-4xl font-bold mb-6 italic leading-tight">Pronto para dar o próximo passo rumo à hegemonia?</h2>
-                    <p class="text-slate-400 mb-10 text-lg">Clique no botão ao lado para iniciar sua consultoria estratégica via WhatsApp agora mesmo.</p>
-                    
-                    <div class="space-y-6">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-gold">
-                                <i data-lucide="map-pin" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Localização</p>
-                                <p class="text-white">São Paulo - SP</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-gold">
-                                <i data-lucide="phone" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Direct Line</p>
-                                <p class="text-white">(11) 99461-1040</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="flex justify-center" data-aos="fade-left">
-                    <a href="https://wa.me/5511994611040" target="_blank" class="whatsapp-button group relative px-10 py-6 rounded-2xl font-bold flex flex-col items-center gap-4 text-center">
-                        <div class="absolute -top-4 bg-white text-whatsapp text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-xl">Atendimento Imediato</div>
-                        <i data-lucide="message-circle" class="w-12 h-12"></i>
-                        <span class="text-xl">Falar com um Especialista</span>
-                        <p class="text-xs opacity-80 font-normal">Resposta rápida via WhatsApp</p>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+.inv .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.inv ul{margin:16px 0 0;padding-left:20px;color:var(--mut)}
+.area{background:var(--blue);color:#fff;border-radius:24px;padding:clamp(22px,4vw,40px)}.area p{color:#dbe6ff;margin:10px 0 20px}
+@media(max-width:860px){.inv .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band inv" id="investidores"><div class="in">
+  <div>
+    <h2>Investidores e sócios estratégicos</h2>
+    <p class="lead">Estamos abrindo espaço para um sócio que acelere a expansão da assessoria e da tecnologia.</p>
+    <ul><li>Receita recorrente de mensalidades e comissões sobre contratos de longo prazo</li><li>Carteira diversificada em vigilância, obras, habitação, serviços e fornecimento</li><li>Produtos de tecnologia prontos para escalar</li></ul>
+    <a class="btn b2" style="margin-top:24px" href="https://wa.me/5511994611040?text=Ol%C3%A1%2C%20tenho%20interesse%20em%20conhecer%20a%20sala%20do%20investidor">Solicitar apresentação</a>
+  </div>
+  <div class="area" id="area-cliente">
+    <h3 style="font-size:28px">Área do cliente</h3>
+    <p>Já é cliente? Acompanhe processos, decisões, agenda, certidões e contratos no app Mundo Cliente. O acesso é liberado pela sua assessora ou assessor.</p>
+    <a class="btn b1" href="area-cliente.html">Entrar na área do cliente</a> <a class="btn b2" style="color:#fff;margin-top:10px" href="https://wa.me/5511994611040?text=Ol%C3%A1%2C%20quero%20meu%20acesso%20%C3%A0%20%C3%A1rea%20do%20cliente">Pedir meu acesso</a>
+  </div>
+</div></section>
 
-    <!-- Footer -->
-    <footer class="py-12 border-t border-white/10 bg-slate-950">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
-                <img src="logo.png" alt="Mundo Licitações" class="h-12 opacity-80">
-                <div class="flex gap-6 mt-8 md:mt-0">
-                    <a href="#" class="text-slate-500 hover:text-gold transition-all"><i data-lucide="instagram" class="w-6 h-6"></i></a>
-                    <a href="#" class="text-slate-500 hover:text-gold transition-all"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
-                    <a href="#" class="text-slate-500 hover:text-gold transition-all"><i data-lucide="youtube" class="w-6 h-6"></i></a>
-                </div>
-            </div>
-            
-            <div class="flex flex-col md:flex-row justify-between text-slate-600 text-[10px] uppercase font-bold tracking-[0.2em]">
-                <div>
-                    CNPJ: 45.857.250/0001-80 | © 2024 Mundo Licitações. Todos os direitos reservados.
-                </div>
-                <div class="mt-4 md:mt-0 flex gap-6">
-                    <a href="#" class="hover:text-gold">Políticas de Privacidade</a>
-                    <a href="#" class="hover:text-gold">Termos de Uso</a>
-                </div>
-            </div>
-            <div class="text-center mt-12 text-slate-400 text-sm italic">
-                "Mundo Licitações - Inovação & Tecnologia"
-            </div>
-        </div>
-    </footer>
+<style>
+.dg .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.dg form{display:flex;gap:10px;flex-wrap:wrap}.dg input{flex:1 1 220px;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font:20px Figtree,sans-serif;letter-spacing:.5px}
+.dg input:focus{border-color:var(--blue);outline:0}.dg button{border:0;cursor:pointer;font:inherit;min-height:56px}
+.kit{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;background:var(--alt);border-radius:22px;padding:clamp(20px,3vw,32px)}@media(max-width:860px){.kit{grid-template-columns:minmax(0,1fr)}}
+.dg .msg{width:100%;font-size:14px;color:var(--mut);min-height:20px}
+.res{margin-top:28px;display:none}.res.on{display:block}
+.emp{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;background:var(--blue);color:#fff;border-radius:18px;padding:18px 22px}.emp b{font-size:22px}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.score div{background:var(--alt);border-radius:14px;padding:14px}.score b{display:block;font-size:28px;font-weight:800}.score span{font-size:14px;color:var(--mut)}
+table.ce{width:100%;border-collapse:collapse;font-size:15px}.ce th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+.ce td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}.ce td a{color:var(--blue);font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.p-g{background:color-mix(in srgb,var(--grn) 18%,transparent);color:light-dark(#00703f,#4fd08f)}.p-a{background:color-mix(in srgb,var(--amb) 25%,transparent);color:light-dark(#8a5a00,#ffcc4d)}.p-b{background:color-mix(in srgb,var(--blue) 15%,transparent);color:light-dark(#0a47c4,#7fa8ff)}
+.grp{font-weight:800;font-size:13px;color:var(--mut);padding-top:20px!important;border-bottom:0!important}
+.nextb{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--ink);color:var(--bg);border-radius:20px;padding:24px}
+.nextb p{opacity:.8;margin-top:6px}
+@media(max-width:860px){.dg .top,.nextb{grid-template-columns:minmax(0,1fr)}.score{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}.grp{padding-inline-start:0!important}.grp::before{display:none}}
+</style>
+<section class="band dg" id="diagnostico"><div class="in">
+  <div class="top">
+    <div><h2>Certidões e Habilitação</h2><p class="lead">Digite o CNPJ e veja quais certidões sua empresa precisa para licitar, onde emitir cada uma e quanto tempo valem.</p></div>
+    <form id="dgf" novalidate>
+      <label for="cnpj" style="position:absolute;left:-9999px">CNPJ</label>
+      <input id="cnpj" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18">
+      <button class="btn b1" type="submit">Fazer diagnóstico</button>
+      <div class="msg" id="dgm" role="status">Consulta gratuita. Não guardamos o CNPJ digitado.</div>
+    </form>
+  </div>
+  <div class="res" id="res" aria-live="polite"></div>
+  <div class="kit">
+    <div><h3 style="font-size:26px">Receba grátis o kit de habilitação</h3><p class="lead" style="font-size:17px">Preencha e enviamos pelo WhatsApp: modelo de balanço patrimonial para licitação, modelos de atestado de capacidade técnica e o passo a passo para registrar o atestado no CREA, CAU, CRA e demais conselhos e órgãos fiscalizadores.</p></div>
+    <form class="f" id="kitf"><label for="kn">Nome</label><input id="kn" required autocomplete="name"><label for="ke">Empresa / CNPJ</label><input id="ke" autocomplete="organization"><label for="kc">Conselho do responsável técnico</label><select id="kc"><option>CREA</option><option>CAU</option><option>CRA</option><option>CRQ</option><option>Outro / não tenho</option></select><button class="btn b1" type="submit">Quero o kit</button></form>
+  </div>
+</div></section>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Initialize AOS
-            AOS.init({
-                duration: 1000,
-                easing: 'ease-in-out',
-                once: true,
-                mirror: false
-            });
+<style>
+.ct{background:var(--alt)}.ct .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.ct dl{margin:20px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}.ct dt{font-weight:800}.ct dd{margin:0;color:var(--mut)}
+.f{display:flex;flex-direction:column;gap:12px}.f label{font-weight:600;font-size:15px}
+.f input,.f select,.f textarea{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px 14px;font:16px Figtree,sans-serif;color:var(--ink)}
+.f button{border:0;cursor:pointer;font:inherit;font-weight:800}
+@media(max-width:860px){.ct .in{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section class="band ct" id="contato"><div class="in">
+  <div>
+    <h2>Vamos conversar sobre a sua próxima licitação</h2>
+    <p class="lead">Conte o seu segmento e onde quer vender. Respondemos pelo WhatsApp.</p>
+    <dl><dt>WhatsApp</dt><dd>(11) 99461-1040</dd><dt>Endereço</dt><dd>São Paulo – SP</dd></dl>
+  </div>
+  <form class="f" id="form">
+    <label for="nm">Nome</label><input id="nm" required autocomplete="name">
+    <label for="em">Empresa e CNPJ</label><input id="em" autocomplete="organization">
+    <label for="sg">Segmento</label><select id="sg"></select>
+    <label for="ms">O que você precisa?</label><textarea id="ms" rows="3"></textarea>
+    <button class="btn b1" type="submit">Enviar pelo WhatsApp</button>
+  </form>
+</div></section>
 
-            // Header scroll effect
-            const header = document.querySelector('header');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    header.classList.add('py-2', 'bg-slate-900/80', 'backdrop-blur-md', 'shadow-lg');
-                    header.classList.remove('py-4', 'bg-transparent');
-                } else {
-                    header.classList.add('py-4', 'bg-transparent');
-                    header.classList.remove('py-2', 'bg-slate-900/80', 'backdrop-blur-md', 'shadow-lg');
-                }
-            });
+<footer><div class="in"><span>© 2026 Mundo Licitações Comércio e Serviços · CNPJ 45.857.250/0001-80</span><span>Assessoria em licitações públicas · Lei 14.133/2021</span></div></footer>
 
-            // Lucide Icons initialization
-            lucide.createIcons();
-
-            // Mobile menu toggle
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            
-            if (mobileMenuBtn && mobileMenu) {
-                mobileMenuBtn.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
-                    mobileMenu.classList.toggle('flex');
-                });
-            }
-
-            // Anchor links smooth scroll adjustment
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    const targetElement = document.querySelector(targetId);
-                    
-                    if (targetElement) {
-                        const headerOffset = 80;
-                        const elementPosition = targetElement.getBoundingClientRect().top;
-                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                        window.scrollTo({
-                            top: offsetPosition,
-                            behavior: "smooth"
-                        });
-                        
-                        // Close mobile menu if open
-                        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-                            mobileMenu.classList.add('hidden');
-                            mobileMenu.classList.remove('flex');
-                        }
-                    }
-                });
-            });
-
-            // Reveal text animation trigger
-            const revealElements = document.querySelectorAll('.reveal-text');
-            const revealOnScroll = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            revealElements.forEach(el => revealOnScroll.observe(el));
-        });
-    </script>
+<script>
+{
+const SEG=[['Vigilância e segurança','Postos de vigilância patrimonial e portaria.','M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'],['Obras e reforma predial','Reformas, ampliações, manutenção e estruturas.','M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6'],['Habitação e saneamento','Conjuntos habitacionais, drenagem e saneamento.','M3 11l9-7 9 7M6 10v10h12V10'],['Pavimentação','Recapeamento, calçadas e infraestrutura urbana.','M4 20L9 4M20 20L15 4M12 6v2M12 11v2M12 16v2'],['Limpeza e facilities','Limpeza, higiene, coleta e apoio administrativo.','M7 21h10l-1-9H8zM9 12V7a3 3 0 0 1 6 0v5'],['Locação de máquinas e transporte','Máquinas, caminhões, ônibus e fretamento.','M3 16V8h11v8M14 11h4l3 3v2h-7M6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1'],['Tecnologia e software','Sistemas, licenças, suporte e infraestrutura de TI.','M4 5h16v11H4zM9 20h6M12 16v4'],['Materiais e fornecimento','Escritório, informática, higiene e equipamentos.','M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10']];
+const PROD=[['Triagem automática','Oportunidades do dia filtradas por segmento e aderência, direto no seu painel e no WhatsApp.','Monitoramento'],['Analista de edital com IA','Lê o edital e cruza com o acervo da empresa: atende, o que falta e quais os riscos.','Análise'],['Gestão de contratos','Vigências, medições, aditivos, comissões e recebíveis num só lugar, com portal do cliente.','Contratos'],['CRM com WhatsApp','Leads e negociações registrados automaticamente a partir das conversas.','Comercial'],['Agenda de sessões','Sessões, prazos de impugnação e convocações do pregoeiro com alerta.','Prazos'],['Acervo de habilitação','Atestados, CAT, CAO, balanços e certidões organizados e com validade controlada.','Documentos']];
+const SC=[
+ '<rect width="320" height="180" fill="#0a2a7a"/><circle cx="262" cy="40" r="18" fill="#ffe7a8"/><rect x="40" y="70" width="150" height="90" fill="#163fa8"/><g fill="#ffb400"><rect x="58" y="88" width="22" height="16"/><rect x="96" y="88" width="22" height="16"/><rect x="134" y="88" width="22" height="16"/></g><rect x="0" y="158" width="320" height="22" fill="#061a4d"/><path d="M228 158v-44a14 14 0 0 1 28 0v44z" fill="#0a5cff"/><circle cx="242" cy="96" r="11" fill="#f2c9a0"/><path d="M231 92h22l-3-8h-16z" fill="#0f1218"/><path d="M256 118l40-20v12z" fill="#fff7cc" opacity=".55"/>',
+ '<rect width="320" height="180" fill="#dbe6ff"/><rect x="0" y="150" width="320" height="30" fill="#8a96a8"/><rect x="60" y="70" width="120" height="80" fill="#fff"/><g fill="#0a5cff"><rect x="76" y="86" width="24" height="20"/><rect x="118" y="86" width="24" height="20"/></g><path d="M200 150V30h8v120zM208 34h90v8h-90z" fill="#ffb400"/><path d="M280 42v40" stroke="#0f1218" stroke-width="2"/><rect x="268" y="82" width="26" height="14" fill="#0f1218"/><g stroke="#0f1218" stroke-width="3"><path d="M60 70V40M180 70V40M60 46h120M60 58h120"/></g>',
+ '<rect width="320" height="180" fill="#c9f0dc"/><circle cx="60" cy="40" r="16" fill="#ffb400"/><rect x="0" y="148" width="320" height="32" fill="#00a05a"/><g><path d="M30 148V104l40-30 40 30v44z" fill="#fff"/><path d="M24 108l46-38 46 38" stroke="#e6261f" stroke-width="10" fill="none"/><rect x="60" y="120" width="20" height="28" fill="#0a5cff"/></g><g><path d="M130 148V96l50-36 50 36v52z" fill="#fff"/><path d="M122 100l58-44 58 44" stroke="#0a5cff" stroke-width="10" fill="none"/><rect x="168" y="114" width="24" height="34" fill="#ffb400"/></g><path d="M240 148V112l34-24 34 24v36z" fill="#fff"/><path d="M234 116l40-30 40 30" stroke="#e6261f" stroke-width="9" fill="none"/>',
+ '<rect width="320" height="180" fill="#ffe7a8"/><path d="M0 180L120 70h80l120 110z" fill="#2b2f36"/><g fill="#fff"><path d="M157 80h6l1 14h-8z"/><path d="M155 108h10l2 22h-14z"/><path d="M152 146h16l3 34h-22z"/></g><rect x="216" y="110" width="70" height="34" rx="6" fill="#ffb400"/><circle cx="232" cy="148" r="12" fill="#0f1218"/><circle cx="272" cy="148" r="12" fill="#0f1218"/><rect x="236" y="96" width="26" height="16" fill="#0f1218"/>',
+ '<rect width="320" height="180" fill="#e9f8ff"/><rect x="0" y="150" width="320" height="30" fill="#b9e3f5"/><path d="M90 150l-8-70h56l-8 70z" fill="#0a5cff"/><rect x="76" y="70" width="68" height="12" rx="4" fill="#063a9e"/><path d="M200 150V58" stroke="#8a5a00" stroke-width="6"/><path d="M186 150h28l-4-24h-20z" fill="#ffb400"/><g fill="#fff" stroke="#9ed6ee" stroke-width="3"><circle cx="246" cy="60" r="10"/><circle cx="266" cy="84" r="7"/><circle cx="236" cy="96" r="5"/></g>',
+ '<rect width="320" height="180" fill="#dbe6ff"/><rect x="0" y="146" width="320" height="34" fill="#55606f"/><path d="M0 162h320" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/><rect x="30" y="84" width="150" height="56" rx="8" fill="#ffb400"/><rect x="40" y="94" width="130" height="18" fill="#0f1218" opacity=".8"/><rect x="190" y="98" width="70" height="42" rx="6" fill="#0a5cff"/><rect x="226" y="106" width="26" height="16" fill="#cfe0ff"/><g fill="#0f1218"><circle cx="66" cy="144" r="13"/><circle cx="144" cy="144" r="13"/><circle cx="230" cy="144" r="13"/></g>',
+ '<rect width="320" height="180" fill="#0e1116"/><rect x="70" y="30" width="180" height="110" rx="10" fill="#1d2430"/><rect x="82" y="42" width="156" height="86" fill="#0a5cff"/><path d="M92 112l30-30 24 20 40-42 40 30" stroke="#ffb400" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="140" y="140" width="40" height="16" fill="#1d2430"/><rect x="110" y="156" width="100" height="8" rx="4" fill="#2b3442"/><g fill="#00a05a"><circle cx="122" cy="82" r="5"/><circle cx="186" cy="60" r="5"/></g>',
+ '<rect width="320" height="180" fill="#fff3d6"/><rect x="0" y="150" width="320" height="30" fill="#d9c08a"/><g><rect x="40" y="96" width="70" height="54" fill="#c58b3e"/><path d="M40 112h70" stroke="#8a5a00" stroke-width="4"/><rect x="118" y="70" width="80" height="80" fill="#e0a85a"/><path d="M118 94h80" stroke="#8a5a00" stroke-width="4"/><rect x="206" y="104" width="60" height="46" fill="#c58b3e"/></g><rect x="134" y="42" width="48" height="28" fill="#0a5cff"/><path d="M226 124h20" stroke="#fff" stroke-width="4"/>'
+];
+const ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#0a5cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+document.getElementById('chips').innerHTML=SEG.map((s,i)=>`<div class="chip"><svg class="sc" viewBox="0 0 320 180" role="img" aria-label="Ilustração: ${s[0]}">${SC[i]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+document.getElementById('prods').innerHTML=PROD.map(p=>`<div class="card"><span class="tg">${p[2]}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+document.getElementById('sg').innerHTML=['Escolha',...SEG.map(s=>s[0]),'Outro'].map(s=>`<option>${s}</option>`).join('');
+const CERT=[
+ ['Regularidade fiscal federal',[['CND Federal – tributos e dívida ativa da União','Receita Federal / PGFN','180 dias','https://servicos.receita.fazenda.gov.br/servicos/certidaointernet/pj/emitir'],['CRF – Regularidade do FGTS','Caixa','30 dias','https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf'],['CNDT – Débitos trabalhistas','Tribunal Superior do Trabalho','180 dias','https://cndt-certidao.tst.jus.br/inicio.faces']]],
+ ['Regularidade estadual e municipal',[['Certidão de débitos estaduais (ICMS e dívida ativa)','Secretaria da Fazenda do estado (SP: Sefaz e PGE)','varia por estado','https://www.dividaativa.pge.sp.gov.br/sc/pages/crda/emitirCrda.jsf'],['Certidão de tributos mobiliários (ISS)','Prefeitura da sede da empresa','varia por município','']]],
+ ['Qualificação econômica e jurídica',[['Certidão de falência e recuperação judicial','Tribunal de Justiça do estado da sede','em geral 30 a 90 dias','https://esaj.tjsp.jus.br/sco/abrirCadastro.do'],['Balanço patrimonial e índices (LG, SG, LC)','Contador / Junta Comercial','até o fim de abril do ano seguinte',''],['Certidão simplificada da Junta Comercial','Junta Comercial do estado','em geral 30 dias','https://www.jucesponline.sp.gov.br/']]],
+ ['Cadastros e impedimentos',[['Cartão CNPJ (situação cadastral)','Receita Federal','consulta na data','https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp'],['SICAF – cadastro de fornecedores federais','Governo Federal (Compras.gov.br)','conforme documentos','https://www.gov.br/compras/pt-br/sistemas/conheca-o-compras/sicaf-digital'],['Consulta consolidada de sanções (CEIS, CNEP, CNJ, TCU)','TCU','consulta na data','https://certidoes-apf.apps.tcu.gov.br/']]]];
+const dig=s=>s.replace(/\D/g,'');
+const okCNPJ=c=>{if(c.length!==14||/^(\d)\1+$/.test(c))return false;const calc=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=+c[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return calc(12)===+c[12]&&calc(13)===+c[13]};
+const mask=c=>c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2}).*/,'$1.$2.$3/$4-$5');
+const cn=document.getElementById('cnpj');
+cn.addEventListener('input',()=>{let d=dig(cn.value).slice(0,14);cn.value=d.length===14?mask(d):d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')});
+document.getElementById('dgf').addEventListener('submit',e=>{e.preventDefault();const c=dig(cn.value);const m=document.getElementById('dgm');const r=document.getElementById('res');
+ if(!okCNPJ(c)){m.textContent='CNPJ inválido. Confira os 14 dígitos.';m.style.color='var(--red)';r.classList.remove('on');return}
+ m.style.color='';m.textContent='Diagnóstico gerado para '+mask(c)+'.';
+ const total=CERT.reduce((a,g)=>a+g[1].length,0);
+ r.innerHTML=`<div class="emp"><b>${mask(c)}</b><span>Matriz ${c.slice(8,12)==='0001'?'✓':'– este CNPJ é de filial; muitos editais pedem certidões da matriz'}</span></div>
+ <div class="score"><div><b>${total}</b><span>documentos de habilitação mapeados</span></div><div><b>3</b><span>com validade curta (30 dias) a vigiar</span></div><div><b>4</b><span>esferas: federal, estadual, municipal e judicial</span></div><div><b>24 h</b><span>para o diagnóstico completo da equipe</span></div></div>
+ <table class="ce stack"><thead><tr><th>Documento</th><th>Onde emitir</th><th>Validade usual</th><th>Situação</th><th></th></tr></thead><tbody>
+ ${CERT.map(g=>`<tr><td class="grp" colspan="5">${g[0]}</td></tr>`+g[1].map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td><span class="pill ${/30/.test(x[2])?'p-a':'p-b'}">${/30/.test(x[2])?'Vence rápido':'Conferir'}</span></td><td>${x[3]?`<a href="${x[3]}">Emitir ↗</a>`:''}</td></tr>`).join('')).join('')}
+ </tbody></table>
+ <div class="nextb"><div><h3>Quer o diagnóstico completo, com a situação real de cada certidão?</h3><p>Nossa equipe emite e confere tudo, verifica índices do balanço e atestados, e devolve um relatório do que falta para licitar no seu segmento.</p></div><a class="btn b1" href="https://wa.me/5511994611040?text=${encodeURIComponent('Olá! Quero o diagnóstico completo de certidões do CNPJ '+mask(c))}">Pedir diagnóstico completo</a></div>
+ <p style="font-size:13px;color:var(--mut);margin-top:12px">Validades usuais de referência; a validade vale a que estiver impressa em cada certidão e o que pedir o edital.</p>`;
+ const H=['Documento','Onde emitir','Validade','Situação',''];r.querySelectorAll('.ce tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>{if(!td.classList.contains('grp'))td.dataset.l=H[i]}));
+ r.classList.add('on');r.scrollIntoView({behavior:'smooth',block:'start'})});
+/* CONFIG – fundo do topo: troque por "img/fundo.jpg" ou "video/fundo.mp4" no site publicado */
+const HERO_BG='hero_img.png';
+const hbg=document.getElementById('hbg');
+const setBg=(src,isVid)=>{hbg.innerHTML=src?(isVid?`<video src="${src}" autoplay muted loop playsinline></video>`:`<img src="${src}" alt="">`):'';hbg.classList.toggle('on',!!src)};
+if(HERO_BG)setBg(HERO_BG,/\.(mp4|webm)$/i.test(HERO_BG));
+document.getElementById('kitf').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();location.href='https://wa.me/5511994611040?text='+encodeURIComponent(`Olá! Sou ${v('kn')}${v('ke')?' da '+v('ke'):''}. Quero o kit de habilitação (modelo de balanço, modelos de atestado e registro no ${v('kc')}).`)});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+ const t=`Olá! Sou ${v('nm')}${v('em')?' da '+v('em'):''}. Segmento: ${v('sg')}. ${v('ms')}`;
+ location.href='https://wa.me/5511994611040?text='+encodeURIComponent(t)});
+}
+</script>
 </body>
 </html>
