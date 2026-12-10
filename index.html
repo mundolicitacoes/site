@@ -359,7 +359,7 @@ document.getElementById('dgf').addEventListener('submit',async e=>{e.preventDefa
  const H=['Documento','Onde emitir','Validade','Situação',''];r.querySelectorAll('.ce tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>{if(!td.classList.contains('grp'))td.dataset.l=H[i]}));
  r.classList.add('on');r.scrollIntoView({behavior:'smooth',block:'start'})});
 /* CONFIG – fundo do topo: troque por "img/fundo.jpg" ou "video/fundo.mp4" no site publicado */
-const HERO_BG=matchMedia('(prefers-reduced-motion: reduce)').matches?'video/hero.jpg':'video/hero.mp4';
+const HERO_BG='video/hero.mp4';
 const hbg=document.getElementById('hbg');
 const setBg=(src,isVid)=>{hbg.innerHTML=src?(isVid?`<video src="${src}" poster="video/hero.jpg" autoplay muted loop playsinline preload="auto"></video>`:`<img src="${src}" alt="">`):'';hbg.classList.toggle('on',!!src)};
 if(HERO_BG)setBg(HERO_BG,/\.(mp4|webm)$/i.test(HERO_BG));
