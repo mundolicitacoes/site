@@ -326,7 +326,7 @@ const SC=[
  '<rect width="320" height="180" fill="#fff3d6"/><rect x="0" y="150" width="320" height="30" fill="#d9c08a"/><g><rect x="40" y="96" width="70" height="54" fill="#c58b3e"/><path d="M40 112h70" stroke="#8a5a00" stroke-width="4"/><rect x="118" y="70" width="80" height="80" fill="#e0a85a"/><path d="M118 94h80" stroke="#8a5a00" stroke-width="4"/><rect x="206" y="104" width="60" height="46" fill="#c58b3e"/></g><rect x="134" y="42" width="48" height="28" fill="#0a5cff"/><path d="M226 124h20" stroke="#fff" stroke-width="4"/>'
 ];
 const ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#0a5cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
-const VID={0:"vigilancia",1:"obras",2:"habitacao",4:"limpeza",6:"tecnologia"};
+const VID={0:"vigilancia",1:"obras",2:"habitacao",3:"pavimentacao",4:"limpeza",5:"locacao",6:"tecnologia"};
 document.getElementById('chips').innerHTML=SEG.map((s,i)=>`<div class="chip">${VID[i]?`<video class="sc" src="video/seg-${VID[i]}.mp4" poster="video/seg-${VID[i]}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: ${s[0]}"></video>`:`<svg class="sc" viewBox="0 0 320 180" role="img" aria-label="Ilustração: ${s[0]}">${SC[i]}</svg>`}<h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 document.getElementById('prods').innerHTML=PROD.map(p=>`<div class="card"><span class="tg">${p[2]}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
 document.getElementById('sg').innerHTML=['Escolha',...SEG.map(s=>s[0]),'Outro'].map(s=>`<option>${s}</option>`).join('');
