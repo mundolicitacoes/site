@@ -365,6 +365,8 @@ const hbg=document.getElementById('hbg');
 const setBg=(src,isVid)=>{hbg.innerHTML=src?(isVid?`<video src="${src}" poster="video/hero.jpg" autoplay muted loop playsinline preload="auto"></video>`:`<img src="${src}" alt="">`):'';hbg.classList.toggle('on',!!src)};
 if(HERO_BG)setBg(HERO_BG,/\.(mp4|webm)$/i.test(HERO_BG));
 document.getElementById('kitf').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();location.href='https://wa.me/5511994611040?text='+encodeURIComponent(`Olá! Sou ${v('kn')}${v('ke')?' da '+v('ke'):''}. Quero o kit de habilitação (modelo de balanço, modelos de atestado e registro no ${v('kc')}).`)});
+const playAll=()=>document.querySelectorAll('video').forEach(v=>{v.muted=true;const p=v.play();if(p)p.catch(()=>{})});
+playAll();document.addEventListener('visibilitychange',()=>{if(!document.hidden)playAll()});['click','touchstart','scroll'].forEach(ev=>addEventListener(ev,playAll,{once:true,passive:true}));
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
  const t=`Olá! Sou ${v('nm')}${v('em')?' da '+v('em'):''}. Segmento: ${v('sg')}. ${v('ms')}`;
  location.href='https://wa.me/5511994611040?text='+encodeURIComponent(t)});
