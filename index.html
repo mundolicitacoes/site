@@ -130,7 +130,7 @@ p{margin:0}a{color:inherit}.in{max-width:1240px;margin:0 auto}.band{padding:clam
 .seg{background:var(--alt)}
 .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
 .chip{background:var(--bg);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.chip svg{width:40px;height:40px}.chip .sc{width:calc(100% + 40px);height:auto;aspect-ratio:16/9;margin:-20px -20px 4px;border-radius:18px 18px 0 0;display:block}.chip p{color:var(--mut);font-size:15px}
+.chip svg{width:40px;height:40px}.chip video.sc{object-fit:cover;background:#0f1218}.chip .sc{width:calc(100% + 40px);height:auto;aspect-ratio:16/9;margin:-20px -20px 4px;border-radius:18px 18px 0 0;display:block}.chip p{color:var(--mut);font-size:15px}
 @media(max-width:960px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.chips{grid-template-columns:minmax(0,1fr)}}
 .cap{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 .cap ul{margin:12px 0 0;padding-left:20px;color:var(--mut)}
@@ -326,7 +326,8 @@ const SC=[
  '<rect width="320" height="180" fill="#fff3d6"/><rect x="0" y="150" width="320" height="30" fill="#d9c08a"/><g><rect x="40" y="96" width="70" height="54" fill="#c58b3e"/><path d="M40 112h70" stroke="#8a5a00" stroke-width="4"/><rect x="118" y="70" width="80" height="80" fill="#e0a85a"/><path d="M118 94h80" stroke="#8a5a00" stroke-width="4"/><rect x="206" y="104" width="60" height="46" fill="#c58b3e"/></g><rect x="134" y="42" width="48" height="28" fill="#0a5cff"/><path d="M226 124h20" stroke="#fff" stroke-width="4"/>'
 ];
 const ico=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#0a5cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
-document.getElementById('chips').innerHTML=SEG.map((s,i)=>`<div class="chip"><svg class="sc" viewBox="0 0 320 180" role="img" aria-label="Ilustração: ${s[0]}">${SC[i]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const VID={0:"vigilancia",1:"obras",2:"habitacao",4:"limpeza",6:"tecnologia"};
+document.getElementById('chips').innerHTML=SEG.map((s,i)=>`<div class="chip">${VID[i]?`<video class="sc" src="video/seg-${VID[i]}.mp4" poster="video/seg-${VID[i]}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: ${s[0]}"></video>`:`<svg class="sc" viewBox="0 0 320 180" role="img" aria-label="Ilustração: ${s[0]}">${SC[i]}</svg>`}<h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 document.getElementById('prods').innerHTML=PROD.map(p=>`<div class="card"><span class="tg">${p[2]}</span><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
 document.getElementById('sg').innerHTML=['Escolha',...SEG.map(s=>s[0]),'Outro'].map(s=>`<option>${s}</option>`).join('');
 const CERT=[
