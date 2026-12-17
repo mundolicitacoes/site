@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /app/
+Disallow: /cliente/
+Disallow: /restrito/
+Disallow: /api/

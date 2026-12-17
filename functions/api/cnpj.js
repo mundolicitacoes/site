@@ -2,6 +2,7 @@
 // Consulta dados públicos do CNPJ (BrasilAPI, base aberta da Receita Federal)
 // e, se o visitante concordou (ok=1), registra o lead no KV "LEADS" e no ClickUp (lista CRM – Leads).
 import { clean, saveLead } from '../_lib/leads.js';
+import { segmentosDoCNAE } from '../_lib/segmentos.js';
 const okCNPJ = c => {
   if (!/^\d{14}$/.test(c) || /^(\d)\1+$/.test(c)) return false;
   const calc = n => { let s = 0, p = n - 7; for (let i = 0; i < n; i++) { s += +c[i] * p--; if (p < 2) p = 9 } const r = s % 11; return r < 2 ? 0 : 11 - r };
@@ -29,6 +30,7 @@ export async function onRequestGet({ request, env }) {
     municipio: d.municipio, uf: d.uf, matriz: d.identificador_matriz_filial === 1,
     socios: (d.qsa || []).slice(0, 15).map(s => ({ nome: s.nome_socio, qual: s.qualificacao_socio, desde: s.data_entrada_sociedade }))
   } : { cnpj: c };
+  if (d) emp.segmentos = segmentosDoCNAE([emp.cnae && emp.cnae.cod, ...emp.secundarios.map(x => x.cod)]);
 
   if (u.searchParams.get('ok') === '1') {
     const brl = v => v != null ? Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';

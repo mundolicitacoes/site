@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CRM Mundo Licitações – equipe</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--alt:light-dark(#f2f5fa,#151a22);--ink:light-dark(#0f1218,#eef1f6);--mut:light-dark(#555e6c,#9aa3b2);--line:light-dark(#e2e6ee,#262c38);--blue:#0a5cff;--amb:#ffb400;--grn:#00a05a;--red:#e6261f}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:800}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--blue)}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:var(--ink);color:var(--bg);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+aside .co{font-weight:800;font-size:18px;padding:0 10px 12px}aside .co small{display:block;font-weight:400;font-size:12px;opacity:.7}
+.tb{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 10px;border:0;border-radius:10px;background:none;text-align:left;font-weight:600}
+.tb[aria-current=true]{background:var(--blue);color:#fff}.tb .bd{margin-left:auto;background:var(--amb);color:#0f1218;border-radius:9px;font-size:12px;padding:0 7px}
+main{padding:clamp(16px,2.6vw,32px);max-width:1320px}
+.hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}.hd h1{font-size:clamp(26px,3vw,36px)}.hd p{margin:4px 0 0;color:var(--mut)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}.k{background:var(--alt);border-radius:16px;padding:14px}.k b{display:block;font-size:26px;font-weight:800}.k span{font-size:13px;color:var(--mut)}
+.panel{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}.panel h2{font-size:19px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;color:var(--mut);padding:6px 8px;border-bottom:2px solid var(--line)}td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--alt);white-space:nowrap}
+.alta{background:color-mix(in srgb,var(--red) 20%,transparent)}.media{background:color-mix(in srgb,var(--amb) 30%,transparent)}.baixa{background:color-mix(in srgb,var(--grn) 18%,transparent)}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.flt select,.flt input{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px}
+.b{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-weight:600}.b.p{background:var(--blue);border-color:var(--blue);color:#fff}.b.y{background:var(--grn);border-color:var(--grn);color:#fff}.b.no{background:var(--red);border-color:var(--red);color:#fff}
+.start{background:var(--blue);color:#fff;border-radius:18px;padding:18px;margin-bottom:16px}.start h2{font-size:20px}.start ol{margin:10px 0 0;padding-left:22px}.start li{margin:6px 0}.start a{color:#fff}
+.kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.col{background:var(--alt);border-radius:16px;padding:10px;min-height:180px}.col h3{font-size:15px;margin:4px 4px 10px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;font-size:14px}.card small{color:var(--mut);display:block}
+.src{font-size:12px;color:var(--mut)}.empty{color:var(--mut);padding:18px;text-align:center;background:var(--alt);border-radius:14px}
+textarea{width:100%;min-height:150px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:10px;font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.warn{background:color-mix(in srgb,var(--amb) 22%,transparent);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;display:flex;overflow-x:auto;gap:4px}aside .co{display:none}.tb{min-width:max-content}.kb,.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside><div class="co">Mundo Licitações<small id="eu">equipe</small></div><nav id="nav"></nav></aside>
+  <main id="main"><p>Carregando…</p></main>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const T=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v||v===0?Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}):'—';
+const fd=s=>s?new Date(s.length===10?s+'T12:00':s).toLocaleDateString('pt-BR'):'—';
+const dias=s=>s?Math.ceil((new Date(s.length===10?s+'T23:59':s)-Date.now())/864e5):null;
+const horas=s=>s?(Date.now()-new Date(s))/36e5:0;
+const api=async(p,o={})=>{const r=await fetch('/api/app/'+p,{headers:{'content-type':'application/json'},...o,body:o.body?JSON.stringify(o.body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||r.status);return j};
+let D={snap:null,tarefas:[],radar:{perfis:[],fila:[]}},S={tab:location.hash.slice(1)||'dia',f:{origem:'',prio:'',cliente:'',q:''},kanban:false};
+const fonte=k=>{const f=D.snap&&D.snap.fontes&&D.snap.fontes[k];return f?`<span class="src">Fonte: ${T(f.origem||f)}${f.confirmado?' · confirmada '+fd(f.quando):' · declarada'}</span>`:'<span class="src">Fonte não informada</span>'};
+
+// ---------- Consolidação das tarefas do dia ----------
+function itens(){
+ const s=D.snap||{},out=[];
+ const add=(o)=>out.push(Object.assign({prio:'media',prazo:''},o));
+ for(const w of s.whatsapp||[])add({origem:'WhatsApp',titulo:`Responder ${w.contato}`,detalhe:w.resumo,cliente:w.cliente||w.contato,prazo:w.aguardandoDesde,prio:horas(w.aguardandoDesde)>2?'alta':'media',link:w.link});
+ for(const p of s.processos||[]){const d=dias(p.sessao);if(d===null||d<0||d>7)continue;add({origem:'Processos',titulo:`Sessão ${p.orgao} ${p.numero}`,detalhe:`${p.etapa||''} · ${fd(p.sessao)}`,cliente:p.cliente,prazo:p.sessao,prio:d<=1?'alta':d<=3?'media':'baixa',link:p.link})}
+ for(const p of s.processos||[]){const d=dias(p.prazo);if(d===null||d<0||d>5)continue;add({origem:'Processos',titulo:`Prazo: ${p.prazoTipo||'prazo'} – ${p.orgao} ${p.numero}`,cliente:p.cliente,prazo:p.prazo,prio:d<=1?'alta':'media',link:p.link})}
+ for(const c of s.contratos||[]){const d=dias(c.fim);if(c.comissaoVencida)add({origem:'Contratos',titulo:`Cobrar comissão – ${c.orgao}`,detalhe:brl(c.comissaoVencida),cliente:c.cliente,prio:'alta',link:c.link});if(d!==null&&d>=0&&d<=60)add({origem:'Contratos',titulo:`Vigência acaba em ${d} dia(s) – ${c.orgao}`,detalhe:'Avaliar aditivo/prorrogação e pedir atestado',cliente:c.cliente,prazo:c.fim,prio:d<=20?'alta':'media',link:c.link})}
+ for(const l of s.leads||[])if(!l.ultimoContato||horas(l.ultimoContato)>24&&/novo|contato/i.test(l.etapa||''))add({origem:'Leads',titulo:`Retornar lead ${l.nome}`,detalhe:`${l.etapa||''} · ${l.origem||''}`,cliente:l.nome,prazo:l.criado,prio:'media',link:l.link});
+ for(const m of [...(s.monitoramento||[]),...(s.certidoes||[])]){const d=dias(m.vence);if(d===null||d>30)continue;add({origem:'Monitoramento',titulo:`${m.item||m.nome} – ${m.cliente||m.cnpj||''}`,detalhe:d<0?`venceu há ${-d} dia(s)`:`vence em ${d} dia(s)`,cliente:m.cliente,prazo:m.vence,prio:d<=7?'alta':'media'})}
+ for(const p of s.pendencias||[])add({origem:'Reconciliação',titulo:p.detalhe,detalhe:'Corrigir na origem e reimportar',prio:'media'});
+ const fila=(D.radar.fila||[]).filter(f=>f.status==='pendente').length;if(fila)add({origem:'Radar',titulo:`Aprovar fila do Radar (${fila})`,prio:'media',tab:'radar'});
+ for(const t of D.tarefas)add({origem:'Manual',titulo:t.titulo,cliente:t.cliente,prazo:t.prazo,prio:t.prioridade,coluna:t.coluna,id:t.id,manual:true});
+ const peso={alta:0,media:1,baixa:2};
+ return out.sort((a,b)=>peso[a.prio]-peso[b.prio]||String(a.prazo||'9').localeCompare(String(b.prazo||'9')));
+}
+const filtra=l=>l.filter(x=>(!S.f.origem||x.origem===S.f.origem)&&(!S.f.prio||x.prio===S.f.prio)&&(!S.f.cliente||x.cliente===S.f.cliente)&&(!S.f.q||(x.titulo+' '+(x.detalhe||'')).toLowerCase().includes(S.f.q.toLowerCase())));
+const linhaItem=x=>`<tr><td><span class="pill ${x.prio}">${x.prio}</span></td><td><b>${T(x.titulo)}</b>${x.detalhe?`<br><small class="src">${T(x.detalhe)}</small>`:''}</td><td>${T(x.cliente||'')}</td><td>${T(x.origem)}</td><td>${x.prazo?fd(x.prazo):''}</td><td>${x.link?`<a href="${T(x.link)}" target="_blank" rel="noopener">abrir ↗</a>`:x.tab?`<a href="#${x.tab}">abrir</a>`:x.manual?`<button class="b" data-done="${x.id}">feito</button>`:''}</td></tr>`;
+
+const V={
+ dia(){const l=itens(),f=filtra(l),top=l.filter(x=>x.coluna!=='feito').slice(0,3);
+  const op=k=>[...new Set(l.map(x=>x[k]).filter(Boolean))].sort();
+  const sel=(k,lab,vals)=>`<select data-f="${k}"><option value="">${lab}</option>${vals.map(v=>`<option ${S.f[k]===v?'selected':''}>${T(v)}</option>`).join('')}</select>`;
+  return `<div class="hd"><div><h1>Meu dia</h1><p>${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})} · ${l.length} itens de ${new Set(l.map(x=>x.origem)).size} origens</p></div><div><button class="b" id="kbt">${S.kanban?'Ver lista':'Ver Kanban'}</button> <button class="b p" id="nova">+ Tarefa</button></div></div>
+  ${top.length?`<div class="start"><h2>Comece por aqui</h2><ol>${top.map(x=>`<li><b>${T(x.titulo)}</b> <span style="opacity:.8">· ${T(x.origem)}${x.prazo?' · '+fd(x.prazo):''}</span></li>`).join('')}</ol></div>`:''}
+  <div class="kpi">${['alta','media','baixa'].map(p=>`<div class="k"><b>${l.filter(x=>x.prio===p).length}</b><span>prioridade ${p}</span></div>`).join('')}<div class="k"><b>${l.filter(x=>x.origem==='WhatsApp').length}</b><span>WhatsApp aguardando</span></div></div>
+  <div class="flt">${sel('origem','Todas as origens',op('origem'))}${sel('prio','Toda prioridade',['alta','media','baixa'])}${sel('cliente','Todos os clientes',op('cliente'))}<input data-f="q" placeholder="Buscar" value="${T(S.f.q)}"></div>
+  ${S.kanban?`<div class="kb">${[['fazer','A fazer'],['fazendo','Fazendo'],['feito','Feito']].map(([c,n])=>`<div class="col" data-col="${c}"><h3>${n}</h3>${f.filter(x=>(x.coluna||'fazer')===c).map(x=>`<div class="card" ${x.manual?`draggable="true" data-id="${x.id}"`:''}><span class="pill ${x.prio}">${x.prio}</span> ${T(x.origem)}<br><b>${T(x.titulo)}</b><small>${T(x.cliente||'')} ${x.prazo?'· '+fd(x.prazo):''}</small></div>`).join('')}</div>`).join('')}</div><p class="src">Só tarefas manuais mudam de coluna aqui; as demais seguem o status na origem.</p>`
+  :f.length?`<table><thead><tr><th>Prioridade</th><th>O que fazer</th><th>Cliente</th><th>Origem</th><th>Prazo</th><th></th></tr></thead><tbody>${f.map(linhaItem).join('')}</tbody></table>`:'<div class="empty">Nada por aqui com esses filtros.</div>'}`},
+ processos(){const p=(D.snap&&D.snap.processos)||[];const et=[...new Set(p.map(x=>x.etapa))];
+  return `<div class="hd"><div><h1>Processos</h1>${fonte('processos')}</div></div><div class="kpi">${et.map(e=>`<div class="k"><b>${p.filter(x=>x.etapa===e).length}</b><span>${T(e)}</span></div>`).join('')}</div>
+  ${p.length?`<table><thead><tr><th>Cliente</th><th>Órgão / número</th><th>Objeto</th><th>Etapa</th><th>Sessão</th><th></th></tr></thead><tbody>${p.map(x=>`<tr><td>${T(x.cliente)}</td><td>${T(x.orgao)}<br><small class="src">${T(x.numero)}</small></td><td>${T((x.objeto||'').slice(0,140))}</td><td><span class="pill">${T(x.etapa)}</span></td><td>${fd(x.sessao)}</td><td>${x.link?`<a href="${T(x.link)}" target="_blank" rel="noopener">↗</a>`:''}</td></tr>`).join('')}</tbody></table>`:vazio()}`},
+ contratos(){const c=(D.snap&&D.snap.contratos)||[];const tot=c.reduce((a,x)=>a+(+x.valor||0),0),rec=c.reduce((a,x)=>a+(+x.recebido||0),0),ar=c.reduce((a,x)=>a+(+x.aReceber||0),0);
+  return `<div class="hd"><div><h1>Contratos e comissões</h1>${fonte('contratos')}</div></div><div class="kpi"><div class="k"><b>${c.length}</b><span>contratos</span></div><div class="k"><b>${brl(tot)}</b><span>valor total</span></div><div class="k"><b>${brl(rec)}</b><span>comissão recebida</span></div><div class="k"><b>${brl(ar)}</b><span>comissão a receber</span></div></div>
+  ${c.length?`<table><thead><tr><th>Cliente</th><th>Órgão / objeto</th><th class="n">Valor</th><th class="n">Comissão</th><th>Vigência</th><th class="n">A receber</th></tr></thead><tbody>${c.map(x=>`<tr><td>${T(x.cliente)}</td><td>${T(x.orgao)}<br><small class="src">${T((x.objeto||'').slice(0,100))}</small></td><td class="n">${brl(x.valor)}</td><td class="n">${x.comissaoPct!=null?x.comissaoPct+'%':'—'}</td><td>${fd(x.inicio)} – ${fd(x.fim)}</td><td class="n">${brl(x.aReceber)}</td></tr>`).join('')}</tbody></table>`:vazio()}
+  ${D.snap&&D.snap.financeiro?`<div class="panel" style="margin-top:16px"><h2>Financeiro</h2>${fonte('financeiro')}<div class="kpi" style="margin-top:8px">${Object.entries(D.snap.financeiro).map(([k,v])=>`<div class="k"><b>${typeof v==='number'?brl(v):T(v)}</b><span>${T(k)}</span></div>`).join('')}</div></div>`:''}`},
+ leads(){const l=(D.snap&&D.snap.leads)||[];const et=[...new Set(l.map(x=>x.etapa||'Novo'))];
+  return `<div class="hd"><div><h1>Contatos e funil</h1>${fonte('leads')}</div></div>${l.length?`<div class="kb" style="grid-template-columns:repeat(${Math.min(et.length,5)},minmax(0,1fr))">${et.map(e=>`<div class="col"><h3>${T(e)} · ${l.filter(x=>(x.etapa||'Novo')===e).length}</h3>${l.filter(x=>(x.etapa||'Novo')===e).map(x=>`<div class="card"><b>${T(x.nome)}</b><small>${T(x.origem||'')} · ${fd(x.criado)}</small>${x.link?`<a href="${T(x.link)}" target="_blank" rel="noopener">abrir ↗</a>`:''}</div>`).join('')}</div>`).join('')}</div>`:vazio()}`},
+ whatsapp(){const w=(D.snap&&D.snap.whatsapp)||[];
+  return `<div class="hd"><div><h1>WhatsApp</h1>${fonte('whatsapp')}</div></div><div class="warn">Um escritor por vez: este painel só mostra a fila. As respostas saem pelo atendimento único do WhatsApp, nunca daqui.</div>
+  ${w.length?`<table><thead><tr><th>Contato</th><th>Resumo</th><th>Aguardando há</th><th></th></tr></thead><tbody>${w.sort((a,b)=>String(a.aguardandoDesde).localeCompare(String(b.aguardandoDesde))).map(x=>`<tr><td><b>${T(x.contato)}</b><br><small class="src">${T(x.cliente||'')}</small></td><td>${T(x.resumo||'')}</td><td><span class="pill ${horas(x.aguardandoDesde)>2?'alta':'media'}">${Math.round(horas(x.aguardandoDesde))} h</span></td><td>${x.link?`<a href="${T(x.link)}" target="_blank" rel="noopener">abrir ↗</a>`:''}</td></tr>`).join('')}</tbody></table>`:vazio()}`},
+ monitoramento(){const m=[...((D.snap&&D.snap.monitoramento)||[]),...((D.snap&&D.snap.certidoes)||[])].sort((a,b)=>String(a.vence).localeCompare(String(b.vence)));
+  return `<div class="hd"><div><h1>Monitoramento e certidões</h1>${fonte('monitoramento')}</div></div>${m.length?`<table><thead><tr><th>Item</th><th>Cliente</th><th>Vence</th><th></th></tr></thead><tbody>${m.map(x=>{const d=dias(x.vence);return `<tr><td>${T(x.item||x.nome)}</td><td>${T(x.cliente||x.cnpj||'')}</td><td>${fd(x.vence)}</td><td><span class="pill ${d<0?'alta':d<=30?'media':'baixa'}">${d<0?'vencida':d+' dias'}</span></td></tr>`}).join('')}</tbody></table>`:vazio()}`},
+ radar(){const P=D.radar.perfis||[],F=D.radar.fila||[];const pend=F.filter(f=>f.status==='pendente');
+  return `<div class="hd"><div><h1>Radar de Oportunidades</h1><p>Busca no PNCP com nota e motivo. Nada é enviado daqui: o lote aprovado fica marcado para a rotina única de envio, só para quem deu opt-in.</p></div><div><button class="b p" id="buscar">Buscar agora</button></div></div>
+  <div class="panel"><h2>Fila de aprovação (${pend.length})</h2>${pend.length?`<div class="flt"><button class="b y" id="aprovaSel">Aprovar lote selecionado</button><button class="b no" id="rejeitaSel">Rejeitar selecionados</button></div><table><thead><tr><th><input type="checkbox" id="todos" aria-label="Selecionar todos"></th><th>Nota</th><th>Edital</th><th>Perfil</th><th>Rascunho WhatsApp</th></tr></thead><tbody>${pend.map(f=>`<tr><td><input type="checkbox" class="sel" value="${f.id}"></td><td><span class="pill ${f.nota>=70?'baixa':'media'}">${f.nota}</span></td><td><b>${T(f.orgao)}</b> – ${T(f.municipio)}/${T(f.uf)}<br>${T(f.objeto.slice(0,160))}<br><small class="src">${T(f.motivo)} · ${brl(f.valor)}</small> <a href="${T(f.link)}" target="_blank" rel="noopener">PNCP ↗</a></td><td>${T(f.perfilNome)}</td><td><textarea data-ras="${f.id}" style="min-height:120px">${T(f.rascunho)}</textarea></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Fila vazia. Use “Buscar agora”.</div>'}</div>
+  <div class="panel"><h2>Lotes aprovados</h2>${F.filter(f=>f.status==='aprovado').length?`<table><thead><tr><th>Lote</th><th>Edital</th><th>Destinatários (opt-in)</th><th>Envio</th></tr></thead><tbody>${F.filter(f=>f.status==='aprovado').slice(-40).reverse().map(f=>`<tr><td>${T(f.lote)}<br><small class="src">${T(f.decididoPor)} · ${fd(f.decididoEm)}</small></td><td>${T(f.orgao)} – ${T(f.objeto.slice(0,80))}</td><td>${(f.destinatarios||[]).length}</td><td><small>${T(f.envio)}</small></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum lote aprovado.</div>'}</div>
+  <div class="panel"><h2>Perfis (${P.length})</h2><p class="src">Cada perfil: palavras-chave, termos a excluir, UFs, modalidades (4 concorrência eletrônica, 6 pregão eletrônico, 8 dispensa), portais, valor mínimo/máximo, nota mínima e clientes com opt-in. Edite o JSON e salve.</p><textarea id="pj" style="min-height:260px;font-family:ui-monospace,monospace">${T(JSON.stringify(P.length?P:[{nome:'Exemplo – Vigilância SP',origem:'manual',termos:['vigilância','portaria'],excluir:['armada'],ufs:['SP'],modalidades:[6,4],portais:['PNCP'],valorMin:0,valorMax:0,notaMin:60,clientes:[],ativo:true}],null,1))}</textarea><div class="flt" style="margin-top:8px"><button class="b p" id="salvaP">Salvar perfis</button><span id="pst" class="src"></span></div></div>`},
+ clientes(){return `<div class="hd"><div><h1>Clientes e acessos</h1><p>Vincule o e-mail de login de cada cliente aos CNPJs que ele pode ver. Inclua também o e-mail na aplicação “cliente” do Cloudflare Access.</p></div></div>
+  <div class="panel"><h2>Novo acesso</h2><div class="flt"><input id="ae" placeholder="e-mail do cliente" style="min-width:240px"><input id="an" placeholder="nome"><input id="ac" placeholder="CNPJs separados por vírgula" style="min-width:260px"><button class="b p" id="asave">Salvar</button></div><span id="ast" class="src"></span></div>
+  <div class="panel"><h2>Acessos ativos</h2><div id="alist">Carregando…</div></div>`},
+ fontes(){const s=D.snap;if(!s)return vazio();const pd=s.pendencias||[];
+  return `<div class="hd"><div><h1>Fontes e reconciliação</h1><p>Importado em ${fd(s.importadoEm)} por ${T(s.importadoPor||'')}.</p></div></div>
+  <div class="panel"><h2>Origem de cada dado</h2><table><thead><tr><th>Dado</th><th>Origem</th><th>Situação</th></tr></thead><tbody>${Object.entries(s.fontes||{}).map(([k,f])=>`<tr><td>${T(k)}</td><td>${T(f.origem||f)}</td><td><span class="pill ${f.confirmado?'baixa':'media'}">${f.confirmado?'confirmada na origem':'só declarada'}</span></td></tr>`).join('')}</tbody></table></div>
+  <div class="panel"><h2>Pendências (${pd.length})</h2><p class="src">Clientes com pendência ficam fora da área do cliente até a correção na origem.</p>${pd.length?`<table><tbody>${pd.map(p=>`<tr><td><span class="pill media">${T(p.tipo)}</span></td><td>${T(p.detalhe)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Sem pendências.</div>'}</div>`}
+};
+const vazio=()=>`<div class="empty">Ainda não há dados importados. A rotina diária envia o retrato das origens para <code>/api/app/importar</code>.</div>`;
+const TABS=[['dia','Meu dia'],['processos','Processos'],['contratos','Contratos e comissões'],['leads','Contatos e funil'],['whatsapp','WhatsApp'],['monitoramento','Monitoramento'],['radar','Radar'],['clientes','Clientes e acessos'],['fontes','Fontes e reconciliação']];
+function go(t){if(!V[t])t='dia';S.tab=t;history.replaceState(null,'','#'+t);
+ const n={dia:itens().filter(x=>x.prio==='alta').length,radar:(D.radar.fila||[]).filter(f=>f.status==='pendente').length,whatsapp:((D.snap&&D.snap.whatsapp)||[]).length,fontes:((D.snap&&D.snap.pendencias)||[]).length};
+ $('nav').innerHTML=TABS.map(([k,l])=>`<button class="tb" data-tab="${k}" aria-current="${k===t}">${l}${n[k]?`<span class="bd">${n[k]}</span>`:''}</button>`).join('');
+ $('main').innerHTML=V[t]();liga(t)}
+function liga(t){
+ document.querySelectorAll('[data-f]').forEach(el=>el.addEventListener(el.tagName==='INPUT'?'change':'change',()=>{S.f[el.dataset.f]=el.value;go('dia')}));
+ const kb=$('kbt');if(kb)kb.onclick=()=>{S.kanban=!S.kanban;go('dia')};
+ const nv=$('nova');if(nv)nv.onclick=async()=>{const titulo=prompt('Tarefa:');if(!titulo)return;const prazo=prompt('Prazo (AAAA-MM-DD, opcional):')||'';const prioridade=(prompt('Prioridade: alta, media ou baixa','media')||'media').toLowerCase();D.tarefas=await api('tarefas',{method:'POST',body:{titulo,prazo,prioridade}});go('dia')};
+ document.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const x=D.tarefas.find(y=>y.id===b.dataset.done);D.tarefas=await api('tarefas',{method:'POST',body:{...x,coluna:'feito'}});go('dia')});
+ document.querySelectorAll('.card[draggable]').forEach(c=>c.addEventListener('dragstart',e=>e.dataTransfer.setData('text',c.dataset.id)));
+ document.querySelectorAll('.col[data-col]').forEach(c=>{c.addEventListener('dragover',e=>e.preventDefault());c.addEventListener('drop',async e=>{e.preventDefault();const x=D.tarefas.find(y=>y.id===e.dataTransfer.getData('text'));if(!x)return;D.tarefas=await api('tarefas',{method:'POST',body:{...x,coluna:c.dataset.col}});go('dia')})});
+ if(t==='radar'){
+  $('buscar').onclick=async e=>{e.target.disabled=true;e.target.textContent='Buscando no PNCP…';try{const j=await api('radar/buscar',{method:'POST',body:{}});D.radar.fila=j.fila;alert(j.novos+' oportunidade(s) nova(s) na fila.')}catch(x){alert('Erro: '+x.message)}go('radar')};
+  const td=$('todos');if(td)td.onchange=()=>document.querySelectorAll('.sel').forEach(c=>c.checked=td.checked);
+  document.querySelectorAll('[data-ras]').forEach(ta=>ta.addEventListener('change',async()=>{await api('radar/fila',{method:'POST',body:{ids:[ta.dataset.ras],rascunho:ta.value}})}));
+  const dec=async d=>{const ids=[...document.querySelectorAll('.sel:checked')].map(c=>c.value);if(!ids.length)return alert('Selecione ao menos um edital.');if(d==='aprovado'&&!confirm(`Aprovar lote com ${ids.length} edital(is)? O envio fica com a rotina única, só para clientes com opt-in.`))return;const j=await api('radar/fila',{method:'POST',body:{ids,decisao:d}});D.radar.fila=j.fila;go('radar')};
+  const a=$('aprovaSel');if(a){a.onclick=()=>dec('aprovado');$('rejeitaSel').onclick=()=>dec('rejeitado')}
+  $('salvaP').onclick=async()=>{try{D.radar.perfis=await api('radar/perfis',{method:'PUT',body:JSON.parse($('pj').value)});$('pst').textContent='Salvo: '+D.radar.perfis.length+' perfis.'}catch(x){$('pst').textContent='Erro: '+x.message}};
+ }
+ if(t==='clientes'){
+  const lista=async()=>{try{const l=await api('acessos');$('alist').innerHTML=l.length?`<table><thead><tr><th>E-mail</th><th>Nome</th><th>CNPJs</th><th></th></tr></thead><tbody>${l.map(a=>`<tr><td>${T(a.email)}</td><td>${T(a.nome)}</td><td>${(a.cnpjs||[]).map(T).join(', ')}</td><td><button class="b" data-del="${T(a.email)}">remover</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum acesso de cliente.</div>';
+   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Remover acesso de '+b.dataset.del+'?')){await api('acessos',{method:'DELETE',body:{email:b.dataset.del}});lista()}})}catch(x){$('alist').textContent='Erro: '+x.message}};
+  lista();$('asave').onclick=async()=>{try{const j=await api('acessos',{method:'POST',body:{email:$('ae').value,nome:$('an').value,cnpjs:$('ac').value.split(',')}});$('ast').textContent='Salvo. '+(j.aviso||'');lista()}catch(x){$('ast').textContent='Erro: '+x.message}};
+ }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+(async()=>{try{const [eu,d]=await Promise.all([api('eu'),api('dados')]);$('eu').textContent=eu.email;D=d;D.tarefas=d.tarefas||[];D.radar=d.radar||{perfis:[],fila:[]}}catch(x){$('main').innerHTML=`<div class="empty">Não foi possível carregar: ${T(x.message)}</div>`;return}go(S.tab)})();
+}
+</script>
+</body>
+</html>

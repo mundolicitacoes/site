@@ -16,7 +16,7 @@ export async function saveLead(env, lead) {
     ['Mensagem', lead.msg], ['Last interaction', lead.quando.slice(0, 10)], ['Consentimento LGPD', 'sim']
   ].filter(x => x[1]).map(x => x[0] + ': ' + x[1]).join('\n');
   const quem = lead.razao || lead.empresa || lead.nome || (lead.cnpj ? 'CNPJ ' + mask(lead.cnpj) : 'Visitante');
-  const tipo = { diagnostico: 'diagnóstico de certidões', kit: 'kit de habilitação', contato: 'contato' }[lead.tipo] || lead.tipo;
+  const tipo = { diagnostico: 'diagnóstico de certidões', kit: 'kit de habilitação', contato: 'contato', radar: 'Radar de Oportunidades', completo: 'diagnóstico completo' }[lead.tipo] || lead.tipo;
   let ok = false;
   try {
     const r = await fetch('https://api.clickup.com/api/v2/list/' + (env.CLICKUP_LIST || '1000280000027917') + '/task', {

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico por CNPJ – prontidão para licitar | Mundo Licitações</title>
+<meta name="description" content="Digite o CNPJ e veja segmentos pelo CNAE, checklist de habilitação da Lei 14.133/2021 com links oficiais, nota de prontidão e editais abertos no PNCP.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--alt:light-dark(#f2f5fa,#151a22);--ink:light-dark(#0f1218,#eef1f6);--mut:light-dark(#555e6c,#9aa3b2);--line:light-dark(#e2e6ee,#262c38);--blue:#0a5cff;--amb:#ffb400;--grn:#00a05a;--red:#e6261f}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800;text-wrap:balance}a{color:var(--blue)}
+.in{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--ink);color:var(--bg);padding:14px 0}header .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}header a{color:inherit;text-decoration:none;font-weight:800}
+.hero{background:var(--blue);color:#fff;padding:clamp(36px,6vw,72px) 0}.hero h1{font-size:clamp(32px,5vw,52px)}.hero p{color:#dbe6ff;font-size:19px;max-width:60ch;margin:12px 0 0}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:24px;max-width:720px}
+input,select{min-height:54px;border-radius:14px;border:0;padding:0 16px;font:inherit;color:#0f1218;background:#fff}
+.btn{min-height:54px;border-radius:999px;border:0;background:var(--amb);color:#0f1218;font:inherit;font-weight:800;padding:0 24px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.opt{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lg{grid-column:1/-1;font-size:14px;color:#dbe6ff;display:flex;gap:10px;align-items:flex-start}.lg input{min-height:auto;width:20px;height:20px;margin-top:2px;flex:none}.lg a{color:#fff}
+#msg{grid-column:1/-1;font-size:15px;min-height:22px}
+main{padding:32px 0 64px}.panel{border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,26px);margin-bottom:20px}.panel h2{font-size:23px;margin-bottom:12px}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+.nota{background:var(--alt);border-radius:20px;padding:22px;text-align:center}.nota b{font-size:64px;font-weight:800;display:block;line-height:1}.nota small{color:var(--mut)}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:14px 0}.meter i{display:block;height:100%;background:var(--grn)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}dt{font-weight:600;color:var(--mut)}dd{margin:0}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--alt)}.g{background:color-mix(in srgb,var(--grn) 18%,transparent)}.a{background:color-mix(in srgb,var(--amb) 28%,transparent)}.r{background:color-mix(in srgb,var(--red) 18%,transparent)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--mut);padding:8px;border-bottom:2px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.grp{font-weight:800;background:var(--alt)}
+.ops{display:grid;gap:12px}.op{border:1px solid var(--line);border-radius:14px;padding:14px}.op b{display:block}.op small{color:var(--mut)}
+.cta{background:var(--ink);color:var(--bg);border-radius:20px;padding:24px;display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.hid{display:none}
+@media(max-width:760px){form,.top{grid-template-columns:minmax(0,1fr)}.opt{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="/">← Mundo Licitações</a><span><a href="/radar">Radar de Oportunidades</a></span></div></header>
+<section class="hero"><div class="in">
+  <h1>Sua empresa está pronta para licitar?</h1>
+  <p>Diagnóstico resumido e gratuito: segmentos pelo CNAE, checklist de habilitação da Lei 14.133/2021 com links oficiais, nota de prontidão e editais abertos no PNCP.</p>
+  <form id="f" novalidate>
+    <input id="cnpj" inputmode="numeric" autocomplete="off" placeholder="CNPJ: 00.000.000/0000-00" maxlength="18" aria-label="CNPJ">
+    <button class="btn" type="submit">Fazer diagnóstico</button>
+    <div class="opt"><input id="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Nome"><input id="whats" placeholder="WhatsApp (opcional)" inputmode="tel" autocomplete="tel" aria-label="WhatsApp"><select id="uf" aria-label="Estado para buscar editais"><option value="">Editais: todo o Brasil</option></select></div>
+    <label class="lg"><input type="checkbox" id="ok"> <span>Autorizo (opcional) a Mundo Licitações a registrar este CNPJ e meus contatos para enviar o diagnóstico completo e ofertas de serviços, conforme a <a href="/privacidade">Política de Privacidade</a>. Sem marcar, a consulta é feita e nada é registrado.</span></label>
+    <div id="msg" role="status"></div>
+  </form>
+</div></section>
+
+<main class="in" id="res" aria-live="polite"></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const T=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dig=s=>String(s).replace(/\D/g,'');
+const mask=c=>c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2}).*/,'$1.$2.$3/$4-$5');
+const okCNPJ=c=>{if(c.length!==14||/^(\d)\1+$/.test(c))return false;const k=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=+c[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return k(12)===+c[12]&&k(13)===+c[13]};
+const brl=v=>v!=null&&v!==''?Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}):'—';
+'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ').forEach(u=>$('uf').insertAdjacentHTML('beforeend',`<option>${u}</option>`));
+const L14133='https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm';
+// Checklist de habilitação (Lei 14.133/2021, arts. 62 a 70) com onde emitir.
+const CHK=[
+ ['Habilitação jurídica – art. 66',[['Ato constitutivo (contrato social e alterações) registrado','Junta Comercial','https://www.gov.br/empresas-e-negocios/pt-br/redesim'],['Documento dos administradores','Empresa','']]],
+ ['Regularidade fiscal, social e trabalhista – art. 68',[['Inscrição no CNPJ','Receita Federal','https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/'],['CND Federal (tributos e dívida ativa da União)','Receita Federal / PGFN','https://servicos.receitafederal.gov.br/servico/certidoes/#/home/cnpj'],['CRF – FGTS (vale 30 dias)','Caixa','https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf'],['CNDT – débitos trabalhistas','TST','https://cndt-certidao.tst.jus.br/inicio.faces'],['Regularidade estadual e municipal da sede','Sefaz do estado e prefeitura',''],['Declaração de não emprego de menor (art. 7º, XXXIII, CF)','Empresa','']]],
+ ['Qualificação econômico-financeira – art. 69',[['Balanço patrimonial e DRE dos 2 últimos exercícios','Contador / SPED','http://sped.rfb.gov.br/'],['Índices (LG, SG, LC) ou capital/patrimônio mínimo de até 10% do valor estimado','Contador',''],['Certidão de falência e recuperação judicial','Tribunal de Justiça da sede','']]],
+ ['Qualificação técnica – art. 67',[['Registro no conselho profissional (CREA, CAU, CRA…), quando exigido','Conselho da categoria',''],['Atestados de capacidade técnica e CAT do responsável técnico','Órgãos contratantes / conselho',''],['Indicação de equipe e instalações, quando exigido','Empresa','']]],
+ ['Declarações e impedimentos – arts. 14 e 63',[['Declaração de cumprimento dos requisitos de habilitação','Empresa',''],['Reserva de cargos para PcD e reabilitados (art. 63, IV)','Empresa',''],['Consulta de sanções (CEIS, CNEP, TCU, CNJ)','TCU','https://certidoes-apf.apps.tcu.gov.br/'],['SICAF (órgãos federais)','Compras.gov.br','https://www.gov.br/compras/pt-br/sistemas/conheca-o-compras/sicaf-digital']]]];
+function prontidao(E){
+ // Só com dados públicos: até 80 pontos. Os 20 restantes dependem da conferência das certidões pela equipe.
+ const it=[];const add=(ok,pts,txt)=>it.push({ok,pts:ok?pts:0,max:pts,txt});
+ add(E.situacao==='ATIVA',30,'Situação cadastral ativa na Receita');
+ const anos=E.abertura?(Date.now()-new Date(E.abertura))/31557600000:0;
+ add(anos>=1,15,anos>=1?`Empresa com ${Math.floor(anos)} ano(s) – já pode ter balanço exigível`:'Menos de 1 ano – balanço de abertura e atestados podem limitar');
+ add((E.segmentos||[]).length>0,20,(E.segmentos||[]).length?'CNAE compatível com segmentos que compram por licitação':'CNAE sem segmento mapeado – conferir objeto social');
+ add(+E.capital>=100000,10,+E.capital?`Capital social ${brl(E.capital)} – atende capital mínimo de 10% em contratos até ${brl(E.capital*10)}`:'Capital social não informado');
+ add(!!E.matriz,5,E.matriz?'Matriz (certidões em nome da matriz)':'Filial – muitos editais pedem documentos da matriz');
+ return{nota:it.reduce((a,x)=>a+x.pts,0),it};
+}
+const cn=$('cnpj');cn.addEventListener('input',()=>{const d=dig(cn.value).slice(0,14);cn.value=d.length===14?mask(d):d});
+async function rodar(c){
+ const m=$('msg'),r=$('res');
+ if(!okCNPJ(c)){m.textContent='CNPJ inválido. Confira os 14 dígitos.';return}
+ m.textContent='Consultando a Receita Federal…';
+ const q=new URLSearchParams({c,nome:$('nome').value,whats:$('whats').value,ok:$('ok').checked?'1':'0'});
+ let E=null;try{const rr=await fetch('/api/cnpj?'+q);if(rr.ok){const j=await rr.json();if(j.ok)E=j.empresa}}catch(x){}
+ if(!E){m.textContent='Não foi possível consultar agora. Tente de novo em instantes.';return}
+ m.textContent=$('ok').checked?'Diagnóstico gerado. Registramos seu pedido para o diagnóstico completo.':'Diagnóstico gerado. Nada foi registrado.';
+ const P=prontidao(E);const segs=E.segmentos||[];
+ r.innerHTML=`<div class="top"><section class="panel"><h2>${T(E.razao)}</h2><dl><dt>CNPJ</dt><dd>${mask(c)} · ${E.matriz?'Matriz':'Filial'}</dd><dt>Situação</dt><dd><span class="pill ${E.situacao==='ATIVA'?'g':'r'}">${T(E.situacao)}</span></dd><dt>Abertura</dt><dd>${E.abertura?new Date(E.abertura+'T12:00').toLocaleDateString('pt-BR'):'—'}</dd><dt>Porte</dt><dd>${T(E.porte||'—')}${E.simples?' · Simples':''}${E.mei?' · MEI':''}</dd><dt>Local</dt><dd>${T(E.municipio)}/${T(E.uf)}</dd><dt>CNAE principal</dt><dd>${E.cnae?T(E.cnae.cod+' – '+E.cnae.desc):'—'}</dd><dt>Segmentos</dt><dd>${segs.length?segs.map(s=>`<span class="pill ${s.principal?'g':''}">${T(s.nome)}</span>`).join(' '):'Nenhum segmento mapeado'}</dd></dl>
+ ${E.secundarios&&E.secundarios.length?`<details style="margin-top:12px"><summary>${E.secundarios.length} CNAEs secundários</summary><ul>${E.secundarios.map(x=>`<li>${T(x.cod+' – '+x.desc)}</li>`).join('')}</ul></details>`:''}</section>
+ <section class="nota"><small>Nota de prontidão (preliminar)</small><b>${P.nota}</b><small>de 100 · até 80 com dados públicos</small><div class="meter"><i style="width:${P.nota}%"></i></div><ul style="text-align:left;font-size:14px;padding-left:18px;margin:0">${P.it.map(x=>`<li>${x.ok?'✔':'⚠'} ${T(x.txt)}</li>`).join('')}<li>⏳ Certidões e índices do balanço: conferência da equipe (20 pontos)</li></ul></section></div>
+ <section class="panel"><h2>Checklist de habilitação – <a href="${L14133}">Lei 14.133/2021</a></h2><table><thead><tr><th>Documento</th><th>Onde</th><th></th></tr></thead><tbody>${CHK.map(g=>`<tr><td class="grp" colspan="3">${g[0]}</td></tr>`+g[1].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]?`<a href="${x[2]}" rel="noopener">Emitir ↗</a>`:''}</td></tr>`).join('')).join('')}</tbody></table><p style="font-size:13px;color:var(--mut)">Cada edital pode pedir menos ou mais; vale o que estiver no edital e a validade impressa em cada certidão.</p></section>
+ <section class="panel"><h2>Editais abertos no PNCP para o seu segmento</h2><div id="ops" class="ops"><p>${segs.length?'Buscando no Portal Nacional de Contratações Públicas…':'Sem segmento mapeado pelo CNAE, não buscamos editais. Fale com a equipe.'}</p></div></section>
+ <div class="cta"><div><h3>Quer o diagnóstico completo?</h3><p style="margin:6px 0 0;opacity:.85">A equipe confere cada certidão, os índices do balanço e os atestados, e abre a pasta de habilitação da sua empresa.</p></div><a class="btn" href="https://wa.me/5511994611040?text=${encodeURIComponent('Olá! Quero o diagnóstico completo do CNPJ '+mask(c))}">Pedir pelo WhatsApp</a></div>`;
+ r.scrollIntoView({behavior:'smooth',block:'start'});
+ if(!segs.length)return;
+ try{const j=await (await fetch('/api/pncp?'+new URLSearchParams({seg:segs.slice(0,2).map(s=>s.id).join(','),uf:$('uf').value||E.uf||''}))).json();
+  $('ops').innerHTML=(j.itens||[]).length?j.itens.map(o=>`<div class="op"><span class="pill ${o.nota>=70?'g':'a'}">Aderência ${o.nota}</span> <b>${T(o.orgao)} – ${T(o.municipio)}/${T(o.uf)}</b><span>${T(o.objeto.slice(0,240))}</span><br><small>${T(o.modalidade)} · ${o.valor?brl(o.valor):'valor não informado'} · ${T(o.motivo)}</small> · <a href="${T(o.link)}" rel="noopener">Ver no PNCP ↗</a></div>`).join('')+'<p style="font-size:13px;color:var(--mut)">Amostra dos editais abertos com encerramento nos próximos meses. Para receber todo dia, conheça o <a href="/radar">Radar</a>.</p>':'<p>Nenhum edital aberto encontrado agora nesta amostra. Tente outro estado ou conheça o <a href="/radar">Radar</a>.</p>'}
+ catch(x){$('ops').innerHTML='<p>O PNCP não respondeu agora. Tente de novo mais tarde.</p>'}
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();rodar(dig(cn.value))});
+const pre=dig(new URLSearchParams(location.search).get('c')||'');if(pre.length===14){cn.value=mask(pre);rodar(pre)}
+}
+</script>
+</body>
+</html>
